@@ -12,23 +12,25 @@
 body{margin:0;background:#F6F8FB}
 a{color:#1F3A5F}a:hover{color:#0E1F38}
 </style>
-<style>html{scroll-behavior:smooth} @media (max-width: 640px) { h1 { font-size: 40px !important; } h2 { font-size: 30px !important; } }</style>
+<style>html{scroll-behavior:smooth} @media (max-width: 640px) { h1 { font-size: 40px !important; } h2 { font-size: 30px !important; } }
+@media (max-width: 639.98px) { .nav-section { display: none; } .header-bar { flex-wrap: nowrap !important; gap: 12px !important; } .logo { white-space: nowrap; flex-shrink: 0; } }
+@media (max-width: 359.98px) { .header-bar { padding: 16px 14px !important; } .logo { font-size: 19px !important; gap: 8px !important; } .nav-demo { padding: 10px 12px !important; font-size: 14px; } }</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0E1F38; background: #F6F8FB; width: 100%">
 
 <header style="background: #0E1F38; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="color: #FFFFFF; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 10px">
+<div class="header-bar" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" class="logo" style="color: #FFFFFF; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 23 L11 9 L15 15 L18 11 L25 23 Z" fill="none" stroke="#F26A21" stroke-width="2.2" stroke-linejoin="round"></path></svg>
 Team Hub</a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
-<a href="#mountain" style="color: #C9D6E6; text-decoration: none">On the mountain</a>
-<a href="#features" style="color: #C9D6E6; text-decoration: none">Features</a>
-<a href="#how" style="color: #C9D6E6; text-decoration: none">How it works</a>
-<a href="#try" style="color: #C9D6E6; text-decoration: none">Try the demo</a>
-<a href="#faq" style="color: #C9D6E6; text-decoration: none">FAQ</a>
-<a href="#demo" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 8px; font-weight: 600">Request a demo</a>
+<a href="#mountain" class="nav-section" style="color: #C9D6E6; text-decoration: none">On the mountain</a>
+<a href="#features" class="nav-section" style="color: #C9D6E6; text-decoration: none">Features</a>
+<a href="#how" class="nav-section" style="color: #C9D6E6; text-decoration: none">How it works</a>
+<a href="#try" class="nav-section" style="color: #C9D6E6; text-decoration: none">Try the demo</a>
+<a href="#faq" class="nav-section" style="color: #C9D6E6; text-decoration: none">FAQ</a>
+<a href="#demo" class="nav-demo" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; white-space: nowrap">Request a demo</a>
 </nav>
 </div>
 </header>
@@ -175,6 +177,7 @@ Team Hub</a>
 </ul>
 </div>
 </div>
+<p style="margin: 24px 0 0; color: #3A4B60; line-height: 1.6; max-width: 760px; font-size: 17px">Also in the demo: <strong>Coach + parent</strong>, one sign-in that switches between both views; <strong>Program manager</strong>; and <strong>Athlete</strong>, their own team, schedule and news.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 32px">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://forms.gle/AbC123xyz" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Request demo access</a><span style="font-size: 13px; color: #4A5B70">Or email testteamhub@gmail.com</span></div>
 <p style="margin: 0; color: #4A5B70; font-size: 15px">We'll reply with the demo link and passcode.</p>
