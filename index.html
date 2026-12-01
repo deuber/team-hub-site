@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>Team Hub: team management for ski and snowboard clubs</title>
 <meta name="description" content="Rosters, schedules, roll call, registration, waivers and family updates for ski and snowboard clubs, with roll call that works without signal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +27,8 @@ a{color:#1F3A5F}a:hover{color:#0E1F38}
 .th-header{position:sticky;top:0;z-index:50}
 .th-compact .header-bar{padding-top:8px !important;padding-bottom:8px !important}
 .th-compact .logo{font-size:19px !important}
+.th-compact .logo-icon{width:28px;height:28px}
+@media (max-width:359.98px){.logo-icon{width:28px;height:28px}}
 .th-compact .nav-demo{padding-top:9px !important;padding-bottom:9px !important}
 @media (max-width:899.98px){.th-compact .nav-section{display:none}.th-compact .header-bar{flex-wrap:nowrap !important}}
 section[id]{scroll-margin-top:76px}
@@ -128,7 +132,7 @@ section[id]{scroll-margin-top:76px}
 <header class="th-header" style="background: #0E1F38; color: #FFFFFF">
 <div class="header-bar" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" class="logo" style="color: #FFFFFF; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 10px">
-<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 23 L11 9 L15 15 L18 11 L25 23 Z" fill="none" stroke="#F26A21" stroke-width="2.2" stroke-linejoin="round"></path></svg>
+<img class="logo-icon" src="img/logo-64.png" srcset="img/logo-64.png 2x, img/logo-96.png 3x" width="32" height="32" alt="" style="display: block; border-radius: 7px">
 Team Hub</a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
 <a href="#mountain" class="nav-section" style="color: #C9D6E6; text-decoration: none">On the mountain</a>
