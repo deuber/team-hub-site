@@ -15,11 +15,116 @@ a{color:#1F3A5F}a:hover{color:#0E1F38}
 <style>html{scroll-behavior:smooth} @media (max-width: 640px) { h1 { font-size: 40px !important; } h2 { font-size: 30px !important; } }
 @media (max-width: 639.98px) { .nav-section { display: none; } .header-bar { flex-wrap: nowrap !important; gap: 12px !important; } .logo { white-space: nowrap; flex-shrink: 0; } }
 @media (max-width: 359.98px) { .header-bar { padding: 16px 14px !important; } .logo { font-size: 19px !important; gap: 8px !important; } .nav-demo { padding: 10px 12px !important; font-size: 14px; } }</style>
+<style>
+.th [hidden]{display:none !important}
+.th-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.th-preview{margin:0;font-size:12px;font-weight:600;letter-spacing:.04em;color:#4A5B70}
+.th button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:0;-webkit-tap-highlight-color:transparent}
+.th button:focus-visible,.th [role=tabpanel]:focus-visible,.th [tabindex="-1"]:focus-visible,.th-top a:focus-visible{outline:3px solid #F26A21;outline-offset:2px}
+.th-link{background:none;padding:0 4px;text-decoration:underline;font-size:14px;color:#2E5E8E}
+.th-header{position:sticky;top:0;z-index:50}
+.th-compact .header-bar{padding-top:8px !important;padding-bottom:8px !important}
+.th-compact .logo{font-size:19px !important}
+.th-compact .nav-demo{padding-top:9px !important;padding-bottom:9px !important}
+@media (max-width:899.98px){.th-compact .nav-section{display:none}.th-compact .header-bar{flex-wrap:nowrap !important}}
+section[id]{scroll-margin-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto !important}}
+.th-top{margin:28px 0 0}
+.th-top a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#2E5E8E}
+/* hero roll call */
+.rc-wrap{width:302px;max-width:100%}
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.rc-top .th-preview{color:#8FB3D9}
+.rc-switch{display:inline-flex;align-items:center;gap:8px;background:none;color:#FFFFFF;padding:0 4px;font-size:14px;font-weight:600}
+.rc-track{width:44px;height:26px;border-radius:13px;background:#4A6A90;position:relative;flex:none}
+.rc-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF}
+.rc-switch[aria-checked=true] .rc-track{background:#1F9D55}
+.rc-switch[aria-checked=true] .rc-knob{left:21px}
+.rc-state{min-width:26px;text-align:left;color:#C9D6E6;font-weight:500}
+.rc-phone{background:#FFFFFF;color:#0E1F38;border-radius:34px;padding:12px;border:6px solid #1F3A5F}
+.rc-banner{border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;background:#FFF4E5;color:#8A4B00;margin-bottom:4px}
+.rc-banner.is-sending{background:#E8EFF7;color:#1F3A5F}
+.rc-banner.is-sent{background:#E3F4E8;color:#1D6B3A}
+.rc-banner small{font-size:12px;font-weight:500}
+.rc-title{margin:10px 6px 2px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
+.rc-sub{margin:0 6px 10px;font-size:13px;color:#4A5B70}
+.rc-counts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 6px 8px;font-size:12px}
+.rc-counts span{padding:4px 8px;border-radius:6px}
+.rc-c-p{background:#E3F4E8;color:#1D6B3A}.rc-c-l{background:#FFF1D6;color:#7A4A00}.rc-c-a{background:#FBE6E6;color:#9B1C1C}
+.rc-counts .rc-c-u{padding:4px 2px;color:#4A5B70}
+.rc-list{list-style:none;margin:0;padding:0}
+.rc-row{border-top:1px solid #E5EAF0;padding:10px 6px}
+.rc-name{margin:0;font-weight:600;font-size:15px}
+.rc-allergy{background:#FBE6E6;color:#9B1C1C;font-size:11px;padding:2px 6px;border-radius:5px;font-weight:600}
+.rc-note{color:#9B1C1C;font-size:12px;font-weight:500}
+.rc-pend{display:inline-block;margin-left:4px;font-size:11px;font-weight:600;color:#8A4B00;background:#FFF4E5;padding:1px 6px;border-radius:5px}
+.rc-marks{display:flex;gap:6px;margin-top:8px}
+.rc-m{flex:1;background:#EEF2F6;color:#0E1F38;font-size:13px}
+.rc-m[aria-pressed=true]{font-weight:600}
+.rc-m[data-v=present][aria-pressed=true]{background:#1F7A45;color:#FFFFFF}
+.rc-m[data-v=late][aria-pressed=true]{background:#E0A93B;color:#2B1A00}
+.rc-m[data-v=absent][aria-pressed=true]{background:#B42318;color:#FFFFFF}
+.rc-rest{display:block;width:calc(100% - 12px);margin:8px 6px 6px;background:#1F3A5F;color:#FFFFFF;font-weight:600;font-size:14px;border-radius:10px}
+.rc-rest[aria-disabled=true]{background:#D5DEE8;color:#4A5B70;cursor:default}
+.rc-undo{margin:0 6px 6px;background:#0E1F38;color:#FFFFFF;border-radius:10px;padding:4px 4px 4px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.rc-undo button{background:none;color:#FFB585;font-weight:700;padding:0 12px;text-decoration:underline}
+.rc-foot{display:flex;justify-content:flex-end;margin-top:6px}
+.rc-foot .th-link{color:#C9D6E6}
+/* headcount */
+.hc{margin-top:20px}
+.hc-office{margin-top:8px;border:1px solid #D5E1EE;border-radius:12px;padding:14px;background:#F6F8FB}
+.hc-office-title{margin:0 0 10px;font-size:13px;font-weight:700;color:#1F3A5F;text-transform:uppercase;letter-spacing:.06em}
+.hc-start{width:100%;background:#B42318;color:#FFFFFF;font-weight:600;font-size:15px;padding:0 14px}
+.hc-sent{margin:0;font-size:13px;color:#4A5B70}
+.hc-summary{margin:6px 0 10px;font-weight:700;font-size:15px}
+.hc-groups{list-style:none;margin:0;padding:0}
+.hc-group{border-top:1px solid #E1E8F0;padding:10px 0}
+.hc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+.hc-status{font-size:13px;font-weight:600;padding:5px 9px;border-radius:6px;background:#FFF1D6;color:#7A4A00}
+.hc-status[data-s=here]{background:#E3F4E8;color:#1D6B3A}
+.hc-status[data-s=missing]{background:#FBE6E6;color:#9B1C1C}
+.hc-coach{margin-top:8px;padding:8px;border:1px dashed #C5D3E3;border-radius:10px;background:#FFFFFF}
+.hc-as{display:block;font-size:12px;color:#4A5B70;margin:0 0 6px}
+.hc-btns{display:flex;gap:6px;flex-wrap:wrap}
+.hc-btns button{flex:1 1 auto;background:#EEF2F6;color:#0E1F38;font-size:14px;padding:0 10px}
+.hc-btns button[data-v=here][aria-pressed=true]{background:#1F7A45;color:#FFFFFF;font-weight:600}
+.hc-btns button[data-v=missing][aria-pressed=true]{background:#B42318;color:#FFFFFF;font-weight:600}
+.hc-foot{display:flex;justify-content:flex-end;margin-top:4px}
+/* role switcher */
+.rs{margin-top:32px}
+.rs-tabs{display:flex;gap:6px;margin-top:10px;padding:4px;background:#EEF2F6;border-radius:12px;width:max-content;max-width:100%}
+.rs-tabs button{background:none;color:#1F3A5F;font-weight:600;font-size:15px;padding:0 22px;border-radius:9px}
+.rs-tabs button[aria-selected=true]{background:#0E1F38;color:#FFFFFF}
+.rs-panel{display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:20px;border:1px solid #D5E1EE;border-radius:16px;padding:28px}
+.rs-panel[hidden]{display:none}
+.rs-text{flex:1 1 280px;min-width:0}
+.rs-text h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px}
+.rs-text ul{margin:12px 0 0;padding-left:20px;line-height:1.7;color:#3A4B60}
+.mk-phone{flex:none;width:250px;max-width:100%;background:#FFFFFF;border:6px solid #1F3A5F;border-radius:30px;padding:12px;font-size:12px;color:#0E1F38}
+.mk-laptop{flex:0 1 440px;min-width:0;font-size:12px;color:#0E1F38}
+.mk-screen{border:8px solid #1F3A5F;border-radius:12px 12px 0 0;background:#FFFFFF;padding:12px}
+.mk-base{height:12px;background:#C9D6E6;border-radius:0 0 12px 12px;margin:0 -16px}
+.mk-h{margin:0 0 2px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.mk-sub{margin:0 0 8px;color:#4A5B70}
+.mk-card{border:1px solid #E1E8F0;border-radius:10px;padding:8px 10px;margin-top:6px}
+.mk-card p{margin:0}
+.mk-card p+p{margin-top:3px;color:#4A5B70}
+.mk-chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;margin:4px 4px 0 0}
+.mk-g{background:#E3F4E8;color:#1D6B3A}.mk-a{background:#FFF1D6;color:#7A4A00}.mk-r{background:#FBE6E6;color:#9B1C1C}
+.mk-nav{display:flex;margin-top:10px;border-top:1px solid #E1E8F0;padding-top:8px;text-align:center;font-weight:600;color:#4A5B70}
+.mk-nav span{flex:1}.mk-nav .on{color:#0E1F38}.mk-nav .hc{color:#B42318;margin:0}
+.mk-bar{display:flex;justify-content:space-between;background:#0E1F38;color:#FFFFFF;margin:-12px -12px 10px;padding:8px 12px;font-weight:600}
+.mk-bar span+span{color:#C9D6E6;font-weight:500}
+.mk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mk-tile{background:#F6F8FB;border-radius:8px;padding:8px}
+.mk-tile b{display:block;font-family:'Space Grotesk',sans-serif;font-size:18px}
+.mk-tile span{color:#4A5B70}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0E1F38; background: #F6F8FB; width: 100%">
 
-<header style="background: #0E1F38; color: #FFFFFF">
+<header class="th-header" style="background: #0E1F38; color: #FFFFFF">
 <div class="header-bar" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" class="logo" style="color: #FFFFFF; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 23 L11 9 L15 15 L18 11 L25 23 Z" fill="none" stroke="#F26A21" stroke-width="2.2" stroke-linejoin="round"></path></svg>
@@ -47,37 +152,29 @@ Team Hub</a>
 </div>
 <p style="margin: 28px 0 0; color: #8FB3D9; font-size: 14px">Built in Truckee, California.</p>
 </div>
-<div style="flex: 1 1 360px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap">
-<div style="width: 290px; background: #FFFFFF; color: #0E1F38; border-radius: 34px; padding: 12px; border: 6px solid #1F3A5F">
-<div style="background: #FFF4E5; color: #8A4B00; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between">No signal · 3 athletes waiting<span style="font-weight: 500">Saved 8:42 AM</span></div>
-<p style="margin: 14px 6px 2px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Gate training</p>
-<p style="margin: 0 6px 12px; font-size: 13px; color: #4A5B70">U12 · 9:00 AM–1:00 PM</p>
-<div style="display: flex; gap: 6px; flex-wrap: wrap; margin: 0 6px 12px; font-size: 12px">
-<span style="background: #E3F4E8; color: #1D6B3A; padding: 4px 8px; border-radius: 6px">18 present</span>
-<span style="background: #FFF1D6; color: #7A4A00; padding: 4px 8px; border-radius: 6px">1 late</span>
-<span style="background: #FBE6E6; color: #9B1C1C; padding: 4px 8px; border-radius: 6px">1 absent</span>
+<div class="th" style="flex: 1 1 360px; display: flex; justify-content: center; min-width: 0">
+<div class="rc-wrap" id="rc" role="region" aria-label="Roll call preview">
+<div class="rc-top"><p class="th-preview">Interactive preview · sample data</p><button type="button" class="rc-switch" id="rc-signal" role="switch" aria-checked="true"><span>Signal</span><span class="rc-track" aria-hidden="true"><span class="rc-knob"></span></span><span class="rc-state" aria-hidden="true">On</span></button></div>
+<div class="rc-phone">
+<div class="rc-banner" id="rc-banner" hidden></div>
+<p class="rc-title">Gate training</p>
+<p class="rc-sub">U12 · 9:00 AM–1:00 PM</p>
+<p class="rc-counts" id="rc-counts"></p>
+<ul class="rc-list">
+<li class="rc-row" data-i="0"><p class="rc-name">Maya Lindqvist <span class="rc-allergy">Allergy</span> <span class="rc-note">Peanuts, EpiPen in pack</span><span class="rc-pend" hidden>Waiting to send</span></p><div class="rc-marks" role="group" aria-label="Maya Lindqvist"><button type="button" class="rc-m" data-v="present" aria-pressed="false">Present</button><button type="button" class="rc-m" data-v="late" aria-pressed="false">Late</button><button type="button" class="rc-m" data-v="absent" aria-pressed="false">Absent</button></div></li>
+<li class="rc-row" data-i="1"><p class="rc-name">Leo Barros<span class="rc-pend" hidden>Waiting to send</span></p><div class="rc-marks" role="group" aria-label="Leo Barros"><button type="button" class="rc-m" data-v="present" aria-pressed="false">Present</button><button type="button" class="rc-m" data-v="late" aria-pressed="false">Late</button><button type="button" class="rc-m" data-v="absent" aria-pressed="false">Absent</button></div></li>
+<li class="rc-row" data-i="2"><p class="rc-name">Ava Chen<span class="rc-pend" hidden>Waiting to send</span></p><div class="rc-marks" role="group" aria-label="Ava Chen"><button type="button" class="rc-m" data-v="present" aria-pressed="false">Present</button><button type="button" class="rc-m" data-v="late" aria-pressed="false">Late</button><button type="button" class="rc-m" data-v="absent" aria-pressed="false">Absent</button></div></li>
+<li class="rc-row" data-i="3"><p class="rc-name">Noah Okafor<span class="rc-pend" hidden>Waiting to send</span></p><div class="rc-marks" role="group" aria-label="Noah Okafor"><button type="button" class="rc-m" data-v="present" aria-pressed="false">Present</button><button type="button" class="rc-m" data-v="late" aria-pressed="false">Late</button><button type="button" class="rc-m" data-v="absent" aria-pressed="false">Absent</button></div></li>
+<li class="rc-row" data-i="4"><p class="rc-name">Ella Brandt<span class="rc-pend" hidden>Waiting to send</span></p><div class="rc-marks" role="group" aria-label="Ella Brandt"><button type="button" class="rc-m" data-v="present" aria-pressed="false">Present</button><button type="button" class="rc-m" data-v="late" aria-pressed="false">Late</button><button type="button" class="rc-m" data-v="absent" aria-pressed="false">Absent</button></div></li>
+</ul>
+<button type="button" class="rc-rest" id="rc-rest">Mark the rest present</button>
+<div class="rc-undo" id="rc-undo" hidden><span id="rc-undo-text"></span><button type="button" id="rc-undo-btn">Undo</button></div>
 </div>
-<div style="border-top: 1px solid #E5EAF0; padding: 12px 6px">
-<p style="margin: 0; font-weight: 600; font-size: 15px">Maya Lindqvist <span style="background: #FBE6E6; color: #9B1C1C; font-size: 11px; padding: 2px 6px; border-radius: 5px; font-weight: 600">Allergy</span> <span style="color: #9B1C1C; font-size: 12px; font-weight: 500">Peanuts, EpiPen in pack</span></p>
-<div style="display: flex; gap: 6px; margin-top: 10px">
-<span style="flex: 1; text-align: center; background: #1F7A45; color: #FFFFFF; border-radius: 8px; padding: 10px 0; font-size: 13px; font-weight: 600">Present</span>
-<span style="flex: 1; text-align: center; background: #EEF2F6; border-radius: 8px; padding: 10px 0; font-size: 13px">Late</span>
-<span style="flex: 1; text-align: center; background: #EEF2F6; border-radius: 8px; padding: 10px 0; font-size: 13px">Absent</span>
-</div>
-</div>
-<div style="border-top: 1px solid #E5EAF0; padding: 12px 6px">
-<p style="margin: 0; font-weight: 600; font-size: 15px">Leo Barros</p>
-<div style="display: flex; gap: 6px; margin-top: 10px">
-<span style="flex: 1; text-align: center; background: #EEF2F6; border-radius: 8px; padding: 10px 0; font-size: 13px">Present</span>
-<span style="flex: 1; text-align: center; background: #E0A93B; color: #2B1A00; border-radius: 8px; padding: 10px 0; font-size: 13px; font-weight: 600">Late</span>
-<span style="flex: 1; text-align: center; background: #EEF2F6; border-radius: 8px; padding: 10px 0; font-size: 13px">Absent</span>
-</div>
-</div>
-<div style="margin: 6px; background: #1F3A5F; color: #FFFFFF; text-align: center; border-radius: 10px; padding: 13px; font-weight: 600; font-size: 14px">Mark the rest present</div>
+<div class="rc-foot"><button type="button" class="th-link" id="rc-reset">Reset</button></div>
+<div class="th-sr" id="rc-live" aria-live="polite"></div>
 </div>
 </div>
 </div>
-<p style="max-width: 1200px; margin: 28px auto 0; color: #6F8BAA; font-size: 12px">Sample screen with made-up athletes.</p>
 </section>
 
 <section style="padding: 88px 24px; background: #FFFFFF">
@@ -108,14 +205,30 @@ Team Hub</a>
 <div style="background: #FFFFFF; border-radius: 16px; padding: 28px; border: 1px solid #D5E1EE">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Emergency headcount</h3>
 <p style="margin: 12px 0 0; line-height: 1.6; color: #3A4B60">The office starts a check-in; every coach with a session on the hill gets a text. Each group reports All here or Someone's missing, and the office sees who hasn't confirmed.</p>
-<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600">
-<span style="background: #E3F4E8; color: #1D6B3A; padding: 6px 10px; border-radius: 6px">U10 · All here</span>
-<span style="background: #FFF1D6; color: #7A4A00; padding: 6px 10px; border-radius: 6px">U12 · Waiting for coach</span>
-<span style="background: #FBE6E6; color: #9B1C1C; padding: 6px 10px; border-radius: 6px">U14 · Someone's missing</span>
+<div class="th hc" id="hc" role="region" aria-label="Headcount preview">
+<p class="th-preview">Interactive preview · sample data</p>
+<div class="hc-office">
+<p class="hc-office-title">Office · Headcount</p>
+<button type="button" class="hc-start" id="hc-start">Start emergency check-in</button>
+<div id="hc-live" hidden>
+<p class="hc-sent">Check-in started. A text went to the coach of each group on the hill.</p>
+<p class="hc-summary" id="hc-summary" tabindex="-1" aria-live="polite"></p>
+<ul class="hc-groups">
+<li class="hc-group" data-g="0"><div class="hc-row"><span>U10</span><span class="hc-status" data-s="wait">Waiting for coach</span></div>
+<div class="hc-coach" role="group" aria-label="U10 coach reply"><span class="hc-as">As the coach:</span><div class="hc-btns"><button type="button" data-v="here" aria-pressed="false">All here</button><button type="button" data-v="missing" aria-pressed="false">Someone's missing</button></div></div></li>
+<li class="hc-group" data-g="1"><div class="hc-row"><span>U12</span><span class="hc-status" data-s="wait">Waiting for coach</span></div>
+<div class="hc-coach" role="group" aria-label="U12 coach reply"><span class="hc-as">As the coach:</span><div class="hc-btns"><button type="button" data-v="here" aria-pressed="false">All here</button><button type="button" data-v="missing" aria-pressed="false">Someone's missing</button></div></div></li>
+<li class="hc-group" data-g="2"><div class="hc-row"><span>U14</span><span class="hc-status" data-s="wait">Waiting for coach</span></div>
+<div class="hc-coach" role="group" aria-label="U14 coach reply"><span class="hc-as">As the coach:</span><div class="hc-btns"><button type="button" data-v="here" aria-pressed="false">All here</button><button type="button" data-v="missing" aria-pressed="false">Someone's missing</button></div></div></li>
+</ul>
+<div class="hc-foot"><button type="button" class="th-link" id="hc-reset">Reset</button></div>
+</div>
+</div>
 </div>
 </div>
 </div>
 <p style="margin: 24px 0 0; font-size: 14px; color: #4A5B70; max-width: 820px">Headcount is an accountability aid for coaches and staff. It doesn't replace ski patrol, emergency services or your club's incident procedures, and a roll call mark doesn't prove where an athlete is.</p>
+<p class="th-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
 </div>
 </section>
 
@@ -151,30 +264,53 @@ Team Hub</a>
 <p style="margin: 0 0 12px; color: #2E5E8E; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">Try the demo</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">See it for yourself</h2>
 <p style="margin: 14px 0 0; color: #3A4B60; line-height: 1.6; max-width: 760px; font-size: 17px">The demo is a sample club with 16 teams and made-up athletes and families. Pick a role and try Team Hub the way that person would, on your phone or laptop. No sign-up needed, and nothing you do sends a real text or email.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 36px">
-<div style="border: 1px solid #D5E1EE; border-radius: 16px; padding: 26px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">As a coach</h3>
-<ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.7; color: #3A4B60">
+<div class="th rs" id="rs">
+<p class="th-preview">Interactive preview · sample data</p>
+<div class="rs-tabs" role="tablist" aria-label="Choose a role"><button type="button" role="tab" id="rs-tab-coach" aria-controls="rs-panel-coach" aria-selected="true" tabindex="0">Coach</button><button type="button" role="tab" id="rs-tab-office" aria-controls="rs-panel-office" aria-selected="false" tabindex="-1">Office</button><button type="button" role="tab" id="rs-tab-parent" aria-controls="rs-panel-parent" aria-selected="false" tabindex="-1">Parent</button></div>
+<div class="rs-panel" role="tabpanel" id="rs-panel-coach" aria-labelledby="rs-tab-coach" tabindex="0">
+<div class="mk-phone" role="img" aria-label="Sample coach screen: My teams, U12 roster with allergies and parent phone numbers, and Headcount in the bottom bar.">
+<p class="mk-h">My teams</p><p class="mk-sub">U12 · Gate training today, 9:00 AM</p>
+<div class="mk-card"><p><b>Maya Lindqvist</b> <span class="mk-chip mk-r">Allergy</span></p><p>Peanuts, EpiPen in pack</p><p>Parent: Erik · (555) 010-4410</p></div>
+<div class="mk-card"><p><b>Leo Barros</b></p><p>Parent: Ana · (555) 010-7782</p></div>
+<div class="mk-card"><p><b>Ava Chen</b> <span class="mk-chip mk-r">Allergy</span></p><p>Bee stings</p><p>Parent: Wei · (555) 010-3305</p></div>
+<div class="mk-nav"><span>Roll call</span><span class="on">My teams</span><span class="hc">Headcount</span></div>
+</div>
+<div class="rs-text"><h3>As a coach</h3>
+<ul>
 <li>Open Roll call, turn on airplane mode, and mark athletes. Watch them send when signal returns.</li>
 <li>See allergies and parents' numbers on My teams.</li>
 <li>Open Headcount from the bottom of the screen.</li>
-</ul>
+</ul></div>
 </div>
-<div style="border: 1px solid #D5E1EE; border-radius: 16px; padding: 26px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">As the office</h3>
-<ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.7; color: #3A4B60">
+<div class="rs-panel" role="tabpanel" id="rs-panel-office" aria-labelledby="rs-tab-office" tabindex="0" hidden>
+<div class="mk-laptop" role="img" aria-label="Sample office screen: registrations, waivers and attendance totals, and the Outbox of texts and emails."><div class="mk-screen">
+<div class="mk-bar"><span>Team Hub · Office</span><span>Season 2026–27</span></div>
+<div class="mk-tiles"><div class="mk-tile"><b>142/160</b><span>Registered</span></div><div class="mk-tile"><b>131/160</b><span>Waivers signed</span></div><div class="mk-tile"><b>87%</b><span>Attendance this week</span></div></div>
+<p class="mk-h" style="margin-top:12px;font-size:14px">Outbox</p>
+<div class="mk-card"><p><b>Text</b> · U12 coaches</p><p>Emergency check-in: reply All here or Someone's missing.</p></div>
+<div class="mk-card"><p><b>Email</b> · U10 families</p><p>Saturday training starts at 10:00 AM this week.</p></div>
+</div><div class="mk-base"></div></div>
+<div class="rs-text"><h3>As the office</h3>
+<ul>
 <li>Start an emergency check-in and see which groups have confirmed.</li>
 <li>Read exactly what coaches would get by text and email in the Outbox.</li>
 <li>Check registrations, waivers and the attendance report.</li>
-</ul>
+</ul></div>
 </div>
-<div style="border: 1px solid #D5E1EE; border-radius: 16px; padding: 26px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">As a parent</h3>
-<ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.7; color: #3A4B60">
+<div class="rs-panel" role="tabpanel" id="rs-panel-parent" aria-labelledby="rs-tab-parent" tabindex="0" hidden>
+<div class="mk-phone" role="img" aria-label="Sample parent screen: two children with registration and waiver status, the next event and club news.">
+<p class="mk-h">My family</p><p class="mk-sub">Brandt family</p>
+<div class="mk-card"><p><b>Ella Brandt</b> · U10</p><p><span class="mk-chip mk-g">Registered</span><span class="mk-chip mk-a">Waiver to sign</span></p></div>
+<div class="mk-card"><p><b>Finn Brandt</b> · U14</p><p><span class="mk-chip mk-a">Registration due Dec 15</span><span class="mk-chip mk-g">Medical info up to date</span></p></div>
+<div class="mk-card"><p><b>Next up</b></p><p>Sat, Dec 5 · U10 Gate training · 9:00 AM</p></div>
+<div class="mk-card"><p><b>News</b></p><p>Ski swap this Sunday at the lodge.</p></div>
+</div>
+<div class="rs-text"><h3>As a parent</h3>
+<ul>
 <li>See every child on one page, with what still needs registering or signing.</li>
 <li>Update medical info and contact details.</li>
 <li>Check the calendar and team news.</li>
-</ul>
+</ul></div>
 </div>
 </div>
 <p style="margin: 24px 0 0; color: #3A4B60; line-height: 1.6; max-width: 760px; font-size: 17px">Also in the demo: <strong>Coach + parent</strong>, one sign-in that switches between both views; <strong>Program manager</strong>; and <strong>Athlete</strong>, their own team, schedule and news.</p>
@@ -182,6 +318,7 @@ Team Hub</a>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://forms.gle/AbC123xyz" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the demo</a><span style="font-size: 13px; color: #4A5B70">Or email testteamhub@gmail.com</span></div>
 <p style="margin: 0; color: #4A5B70; font-size: 15px">Tell us a little about your club and we'll send the demo link and passcode.</p>
 </div>
+<p class="th-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
 </div>
 </section>
 
@@ -217,6 +354,7 @@ Team Hub</a>
 <details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">Do coaches and parents need to install an app?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">No. Team Hub works in any phone browser. Adding it to the home screen takes a minute and needs no app store.</p></details>
 <details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">Who can see medical information?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">Parents enter and update it. Coaches see it only for athletes on their own teams; office staff see what their role allows.</p></details>
 <details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">How do we get started?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">We import your roster from a spreadsheet, set up teams and staff, and start with one or two teams before the whole club.</p></details>
+<p class="th-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
 </div>
 </section>
 
@@ -238,5 +376,171 @@ Team Hub</a>
 </div>
 </footer>
 </div>
+<script>
+(function () {
+  function say(el, text) { el.textContent = ''; setTimeout(function () { el.textContent = text; }, 50); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  /* ---------- hero roll call ---------- */
+  var rc = document.getElementById('rc');
+  if (rc) {
+    var rows = Array.prototype.slice.call(rc.querySelectorAll('.rc-row'));
+    var names = rows.map(function (r) { return r.querySelector('.rc-marks').getAttribute('aria-label'); });
+    var sw = document.getElementById('rc-signal'), banner = document.getElementById('rc-banner');
+    var counts = document.getElementById('rc-counts'), rest = document.getElementById('rc-rest');
+    var undoBar = document.getElementById('rc-undo'), undoText = document.getElementById('rc-undo-text');
+    var live = document.getElementById('rc-live');
+    var marks, online, pending, sendTimers = [], undo = null, phase = '';
+    var LABEL = { present: 'Present', late: 'Late', absent: 'Absent' };
+
+    function countText() {
+      var c = { present: 0, late: 0, absent: 0 }, u = 0;
+      marks.forEach(function (m) { if (m) c[m]++; else u++; });
+      return { c: c, u: u, text: c.present + ' present · ' + c.late + ' late · ' + c.absent + ' absent' + (u ? ' · ' + u + ' to mark' : '') };
+    }
+    function render() {
+      rows.forEach(function (r, i) {
+        r.querySelectorAll('.rc-m').forEach(function (b) { b.setAttribute('aria-pressed', String(marks[i] === b.dataset.v)); });
+        r.querySelector('.rc-pend').hidden = !pending.has(i);
+      });
+      var t = countText();
+      counts.innerHTML = '<span class="rc-c-p">' + t.c.present + ' present</span><span class="rc-c-l">' + t.c.late +
+        ' late</span><span class="rc-c-a">' + t.c.absent + ' absent</span>' + (t.u ? '<span class="rc-c-u">' + t.u + ' to mark</span>' : '');
+      rest.setAttribute('aria-disabled', String(t.u === 0));
+      sw.setAttribute('aria-checked', String(online));
+      sw.querySelector('.rc-state').textContent = online ? 'On' : 'Off';
+      banner.className = 'rc-banner';
+      if (!online) {
+        banner.hidden = false;
+        banner.innerHTML = 'No signal · ' + plural(pending.size, 'athlete', 'athletes') + ' waiting' + (pending.size ? '<small>Saved on phone</small>' : '');
+      } else if (phase === 'sending') { banner.hidden = false; banner.classList.add('is-sending'); banner.textContent = 'Sending…'; }
+      else if (phase === 'sent') { banner.hidden = false; banner.classList.add('is-sent'); banner.textContent = 'All sent ✓'; }
+      else { banner.hidden = true; banner.textContent = ''; }
+    }
+    function clearSend() { sendTimers.forEach(clearTimeout); sendTimers = []; phase = ''; }
+    function hideUndo() { if (undo) clearTimeout(undo.timer); undo = null; undoBar.hidden = true; }
+    function setMark(i, v) { marks[i] = v; if (!online) pending.add(i); }
+    function reset() {
+      clearSend(); hideUndo();
+      marks = ['present', 'late', null, null, null]; online = true; pending = new Set();
+      render();
+    }
+    rows.forEach(function (r, i) {
+      r.querySelectorAll('.rc-m').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = marks[i] === b.dataset.v ? null : b.dataset.v;
+          setMark(i, v); render();
+          say(live, names[i] + ': ' + (v ? LABEL[v] : 'cleared') + '. ' + countText().text + '.');
+        });
+      });
+    });
+    sw.addEventListener('click', function () {
+      clearSend();
+      online = !online;
+      if (online && pending.size) {
+        phase = 'sending'; render(); say(live, 'Signal on. Sending…');
+        sendTimers.push(setTimeout(function () {
+          pending.clear(); phase = 'sent'; render(); say(live, 'All sent.');
+          sendTimers.push(setTimeout(function () { phase = ''; render(); }, 2500));
+        }, 1200));
+      } else {
+        render();
+        say(live, online ? 'Signal on.' : 'Signal off. Marks are saved on the phone and sent when signal returns.');
+      }
+    });
+    rest.addEventListener('click', function () {
+      var ids = [];
+      marks.forEach(function (m, i) { if (!m) ids.push(i); });
+      if (!ids.length) { say(live, 'Everyone is marked.'); return; }
+      hideUndo();
+      var wasPending = ids.filter(function (i) { return pending.has(i); });
+      ids.forEach(function (i) { setMark(i, 'present'); });
+      undo = { ids: ids, wasPending: wasPending, timer: setTimeout(hideUndo, 20000) };
+      undoText.textContent = plural(ids.length, 'athlete', 'athletes') + ' marked present';
+      undoBar.hidden = false; render();
+      say(live, plural(ids.length, 'athlete', 'athletes') + ' marked present. Undo is available for 20 seconds. ' + countText().text + '.');
+    });
+    document.getElementById('rc-undo-btn').addEventListener('click', function () {
+      if (!undo) return;
+      var u = undo; hideUndo();
+      u.ids.forEach(function (i) {
+        if (marks[i] !== 'present') return;
+        marks[i] = null;
+        if (!online && u.wasPending.indexOf(i) < 0) pending.delete(i);
+      });
+      render(); rest.focus();
+      say(live, 'Undone. ' + countText().text + '.');
+    });
+    document.getElementById('rc-reset').addEventListener('click', function () { reset(); say(live, 'Roll call reset.'); });
+    reset();
+  }
+
+  /* ---------- headcount ---------- */
+  var hc = document.getElementById('hc');
+  if (hc) {
+    var start = document.getElementById('hc-start'), hcLive = document.getElementById('hc-live');
+    var summary = document.getElementById('hc-summary');
+    var groups = Array.prototype.slice.call(hc.querySelectorAll('.hc-group'));
+    var STATUS = { wait: 'Waiting for coach', here: 'All here', missing: "Someone's missing · follow up" };
+    var st = [];
+    function hcRender() {
+      var c = 0, m = 0, w = 0;
+      groups.forEach(function (g, k) {
+        var s = st[k], pill = g.querySelector('.hc-status');
+        pill.dataset.s = s; pill.textContent = STATUS[s];
+        g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === s)); });
+        if (s === 'here') c++; else if (s === 'missing') m++; else w++;
+      });
+      var t = c + ' of 3 groups confirmed';
+      if (m) t += ' · ' + m + (m === 1 ? ' needs' : ' need') + ' follow-up';
+      if (w) t += ' · ' + w + ' waiting';
+      if (c === 3) t += ' · Everyone accounted for';
+      summary.textContent = t;
+    }
+    start.addEventListener('click', function () {
+      st = ['wait', 'wait', 'wait']; hcRender();
+      start.hidden = true; hcLive.hidden = false; summary.focus();
+    });
+    groups.forEach(function (g, k) {
+      g.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { st[k] = b.dataset.v; hcRender(); });
+      });
+    });
+    document.getElementById('hc-reset').addEventListener('click', function () {
+      hcLive.hidden = true; start.hidden = false; summary.textContent = ''; start.focus();
+    });
+  }
+
+  /* ---------- role switcher ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#rs [role=tab]'));
+  function selectTab(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectTab(tabs[n], true); }
+    });
+  });
+
+  /* ---------- compact sticky header ---------- */
+  var header = document.querySelector('.th-header');
+  if (header) {
+    var compact = function () { header.classList.toggle('th-compact', window.scrollY > 16); };
+    window.addEventListener('scroll', compact, { passive: true });
+    compact();
+  }
+})();
+</script>
 </body>
 </html>
