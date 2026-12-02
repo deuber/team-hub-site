@@ -70,6 +70,7 @@ section[id]{scroll-margin-top:76px}
 .dr-steps li:first-child .dr-n{background:#B42318;color:#FFFFFF}
 .dr-alt{margin:24px 0 0;color:#8FB3D9;font-size:15px}
 .dr-alt a{color:#FFFFFF}
+.dr-self{color:#FFFFFF;font-weight:500}
 .dr-card{background:#FFFFFF;color:#0E1F38;border-radius:18px;padding:28px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 @media (max-width:479.98px){.dr-card{padding:22px 18px}}
 .dr-card h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px}
@@ -430,7 +431,7 @@ Ski Team Hub</a>
 <div class="dr-grid">
 <div>
 <p class="dr-eyebrow">Bring Ski Team Hub to your club</p>
-<h2 id="dr-title">See it in a 20-minute walkthrough</h2>
+<h2 id="dr-title">Try the demo or book a walkthrough</h2>
 <p class="dr-lead">We'll show you Ski Team Hub on a phone and a laptop, with the demo club's made-up data, in the order that matters on a training day:</p>
 <ol class="dr-steps">
 <li><span class="dr-n">1</span><span><b>Headcount</b>The office starts an emergency check-in, coaches confirm their groups by text, and you see who hasn't confirmed.</span></li>
@@ -439,11 +440,12 @@ Ski Team Hub</a>
 <li><span class="dr-n">4</span><span><b>Running the club</b>Registration, waivers, code of conduct and family updates.</span></li>
 </ol>
 <p class="dr-alt">Then we'll talk about starting with one or two teams.</p>
+<p class="dr-alt dr-self">Prefer to explore on your own? Tick Try Demo and I'll email you the demo link and passcode.</p>
 <p class="dr-alt">Or email <a href="mailto:hello@skiteamhub.com">hello@skiteamhub.com</a></p>
 </div>
 <div class="dr-card">
 <div id="dr-form-wrap">
-<h3>Request a walkthrough</h3>
+<h3>Send a request</h3>
 <p class="dr-req-note">Fields marked <span class="dr-star" aria-hidden="true">*</span><span class="th-sr">with an asterisk</span> are required.</p>
 <form class="dr-form" id="dr-form" novalidate>
 <div class="dr-two">
@@ -469,13 +471,13 @@ Ski Team Hub</a>
 </div></fieldset>
 <div class="dr-hp" aria-hidden="true"><label for="dr-website">Leave this empty</label><input id="dr-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <p class="dr-error" id="dr-error" role="alert" hidden></p>
-<button type="submit" class="dr-submit" id="dr-submit">Request a walkthrough</button>
+<button type="submit" class="dr-submit" id="dr-submit">Send request</button>
 <p class="dr-fine">We only use this to reply to your request. No mailing lists. <a href="#privacy">How we handle data</a></p>
 </form>
 </div>
 <div class="dr-done" id="dr-done" tabindex="-1" hidden>
 <h3>Request sent</h3>
-<p>Thanks — I'll reply within a day from hello@skiteamhub.com.</p>
+<p id="dr-done-text">Thanks — I'll reply within a day from hello@skiteamhub.com.</p>
 </div>
 </div>
 </div>
@@ -666,11 +668,15 @@ Ski Team Hub</a>
       });
     });
     function done() {
+      var tryDemo = boxes.some(function (b) { return b.checked && b.value === 'Try Demo'; });
+      document.getElementById('dr-done-text').textContent = tryDemo
+        ? "Thanks — I'll email you the demo link and passcode within a day."
+        : "Thanks — I'll reply within a day from hello@skiteamhub.com.";
       document.getElementById('dr-form-wrap').hidden = true;
       var d = document.getElementById('dr-done'); d.hidden = false; d.focus();
     }
     function fail() {
-      drSubmit.disabled = false; drSubmit.textContent = 'Request a walkthrough';
+      drSubmit.disabled = false; drSubmit.textContent = 'Send request';
       drError.innerHTML = "Sorry, your request didn't send. Please try again, or email <a href=\"mailto:hello@skiteamhub.com\">hello@skiteamhub.com</a>.";
       drError.hidden = false;
     }
