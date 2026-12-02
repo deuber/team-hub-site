@@ -6,15 +6,15 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<title>Ski Team Hub: team management for ski and snowboard clubs</title>
-<meta name="description" content="Rosters, schedules, roll call, registration, waivers and family updates for ski and snowboard clubs, with roll call that works without signal.">
+<title>Ski Team Hub: team management and athlete accountability for ski and snowboard clubs</title>
+<meta name="description" content="The team management and athlete accountability platform built for ski and snowboard clubs, with roll call that works without signal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F6F8FB}
 a{color:#1F3A5F}a:hover{color:#0E1F38}
 </style>
-<style>html{scroll-behavior:smooth} @media (max-width: 640px) { h1 { font-size: 40px !important; } h2 { font-size: 30px !important; } }
+<style>html{scroll-behavior:smooth} @media (max-width: 640px) { h1 { font-size: 36px !important; } h2 { font-size: 30px !important; } }
 @media (max-width: 639.98px) { .nav-section { display: none; } .header-bar { flex-wrap: nowrap !important; gap: 12px !important; } .logo { white-space: nowrap; flex-shrink: 0; } }
 @media (max-width: 359.98px) { .header-bar { padding: 16px 14px !important; } .logo { font-size: 19px !important; gap: 8px !important; } .nav-demo { padding: 10px 12px !important; font-size: 14px; } }</style>
 <style>
@@ -37,6 +37,20 @@ section[id]{scroll-margin-top:76px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto !important}}
 .th-top{margin:28px 0 0}
 .th-top a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#2E5E8E}
+/* no-signal story */
+.ns-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:12px}
+.ns-step{position:relative;display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border:1px solid #D5E1EE;border-radius:14px;padding:16px 18px}
+.ns-ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#E3F4E8;color:#1D6B3A}
+.ns-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ns-off .ns-ico{background:#FFF4E5;color:#8A4B00}
+.ns-n{display:block;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#F26A21;font-size:14px}
+.ns-t{margin:2px 0 0;font-weight:600;font-size:17px;line-height:1.35}
+.ns-s{margin:4px 0 0;font-size:14px;color:#4A5B70;line-height:1.5}
+.ns-chip{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:#E3F4E8;color:#1D6B3A}
+.ns-off .ns-chip{background:#FFF4E5;color:#8A4B00}
+@media (min-width:900px){.ns-steps{grid-template-columns:repeat(5,1fr);gap:20px}.ns-step{flex-direction:column}
+.ns-step:not(:last-child)::after{content:"";position:absolute;top:37px;right:-17px;width:14px;height:14px;border-top:2px solid #8FA9C6;border-right:2px solid #8FA9C6;transform:rotate(45deg) scale(.7)}}
+.th-callout{margin:44px 0 0;border-left:4px solid #F26A21;border-radius:0 12px 12px 0;padding:20px 24px;font-size:19px;background:#FFFFFF;line-height:1.55;color:#0E1F38;max-width:900px}
 /* hero roll call */
 .rc-wrap{width:302px;max-width:100%}
 .rc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
@@ -139,10 +153,10 @@ Ski Team Hub</a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
 <a href="#mountain" class="nav-section" style="color: #C9D6E6; text-decoration: none">On the mountain</a>
 <a href="#features" class="nav-section" style="color: #C9D6E6; text-decoration: none">Features</a>
-<a href="#how" class="nav-section" style="color: #C9D6E6; text-decoration: none">How it works</a>
 <a href="#try" class="nav-section" style="color: #C9D6E6; text-decoration: none">See it in action</a>
+<a href="#how" class="nav-section" style="color: #C9D6E6; text-decoration: none">How it works</a>
 <a href="#faq" class="nav-section" style="color: #C9D6E6; text-decoration: none">FAQ</a>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform" target="_blank" rel="noopener" class="nav-demo" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; white-space: nowrap">Try the demo</a>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" class="nav-demo" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; white-space: nowrap">Try the demo</a>
 </nav>
 </div>
 </header>
@@ -150,12 +164,12 @@ Ski Team Hub</a>
 <section id="top" style="background: #0E1F38; color: #FFFFFF; padding: 56px 24px 88px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0">
-<p style="margin: 0 0 16px; color: #8FB3D9; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">For ski and snowboard clubs and race teams</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em">One team. One place. Everyone accounted for.</h1>
-<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.55; color: #C9D6E6; max-width: 560px">Rosters, schedules, roll call, registration, waivers and family updates in one place, with tools built for the realities of a training day on the mountain.</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em">Account for every athlete on the mountain. Even when there's no signal.</h1>
+<p style="margin: 22px 0 0; font-size: 21px; line-height: 1.45; font-weight: 500; color: #FFFFFF; max-width: 580px">The team management and athlete accountability platform built for ski and snowboard clubs.</p>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #C9D6E6; max-width: 580px">Run your whole program in one place, and give coaches the tools to take roll call offline, see critical athlete information and account for their groups on the mountain.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; margin-top: 32px">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the demo</a><span style="font-size: 13px; color: #8FB3D9">Or email testteamhub@gmail.com</span></div>
-<a href="#mountain" style="border: 1px solid #4A6A90; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">See how Ski Team Hub works</a>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the live demo</a><span style="font-size: 13px; color: #8FB3D9">Or email testteamhub@gmail.com</span></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Pilot+for+my+club" target="_blank" rel="noopener" style="border: 1px solid #4A6A90; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a><span style="font-size: 13px; color: #8FB3D9">Or email testteamhub@gmail.com</span></div>
 </div>
 <p style="margin: 28px 0 0; color: #8FB3D9; font-size: 14px">Built in Truckee, California.</p>
 </div>
@@ -185,26 +199,19 @@ Ski Team Hub</a>
 </div>
 </section>
 
-<section style="padding: 88px 24px; background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<h2 style="flex: 1 1 380px; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">Your team runs on the mountain. Your admin shouldn't run across five different tools.</h2>
-<p style="flex: 1 1 420px; margin: 0; font-size: 18px; line-height: 1.65; color: #3A4B60">Registration in one place. Waivers in another. Schedules in a spreadsheet. Updates in a group chat. Attendance on a clipboard. Ski Team Hub brings the whole season into one connected place for staff, coaches and families.</p>
-</div>
-</section>
-
 <section id="mountain" style="padding: 88px 24px; background: #EAF1F8">
 <div style="max-width: 1200px; margin: 0 auto">
-<p style="margin: 0 0 12px; color: #2E5E8E; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">Built for the mountain</p>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; max-width: 760px">Built for the days when cell service isn't guaranteed.</h2>
+<p style="margin: 0 0 12px; color: #2E5E8E; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">Mountain accountability</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; max-width: 760px">More than team management. Built for the mountain.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 44px; align-items: start">
 <div style="background: #FFFFFF; border-radius: 16px; padding: 28px; border: 1px solid #D5E1EE">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Roll call without signal</h3>
-<p style="margin: 12px 0 0; line-height: 1.6; color: #3A4B60">Open roll call once at the base. On the hill, coaches mark athletes on their phone with or without signal. Marks are kept on the phone and sent when signal returns.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Offline roll call</h3>
+<p style="margin: 12px 0 0; line-height: 1.6; color: #3A4B60">Rosters are on the coach's phone. Coaches mark attendance on the hill, the marks are kept on the phone when there's no signal, and they're sent when signal returns.</p>
 <div style="margin-top: 20px; background: #FFF4E5; color: #8A4B00; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 600">No signal · 3 athletes waiting to send</div>
 </div>
 <div style="background: #FFFFFF; border-radius: 16px; padding: 28px; border: 1px solid #D5E1EE">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Allergies where coaches need them</h3>
-<p style="margin: 12px 0 0; line-height: 1.6; color: #3A4B60">Coaches see allergies, medical notes, parents' phone numbers and emergency contacts for their own athletes only, right on the roster.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Critical athlete information</h3>
+<p style="margin: 12px 0 0; line-height: 1.6; color: #3A4B60">Allergies and medical notes, emergency contacts and parents' phone numbers, right on the roster. Coaches see them only for their own athletes.</p>
 <div style="margin-top: 20px; border: 1px solid #E5EAF0; border-radius: 10px; padding: 12px 14px; font-size: 14px">
 <p style="margin: 0; font-weight: 600">Sofia Reyes <span style="background: #FBE6E6; color: #9B1C1C; font-size: 12px; padding: 2px 6px; border-radius: 5px">Allergy</span> <span style="color: #9B1C1C">Tree nuts</span></p>
 <p style="margin: 6px 0 0; color: #4A5B70">Dana · (555) 010-2231 · Emergency: Sam (uncle)</p>
@@ -212,7 +219,7 @@ Ski Team Hub</a>
 </div>
 <div style="background: #FFFFFF; border-radius: 16px; padding: 28px; border: 1px solid #D5E1EE">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Emergency headcount</h3>
-<p style="margin: 12px 0 0; line-height: 1.6; color: #3A4B60">The office starts a check-in; every coach with a session on the hill gets a text. Each group reports All here or Someone's missing, and the office sees who hasn't confirmed.</p>
+<p style="margin: 12px 0 0; line-height: 1.6; color: #3A4B60">The office starts a check-in and every coach with a group on the hill gets a text. Coaches confirm their group, and the office sees who's confirmed and who hasn't.</p>
 <div class="th hc" id="hc" role="region" aria-label="Headcount preview">
 <p class="th-preview">Interactive preview · sample data</p>
 <div class="hc-office">
@@ -235,15 +242,31 @@ Ski Team Hub</a>
 </div>
 </div>
 </div>
-<p style="margin: 24px 0 0; font-size: 14px; color: #4A5B70; max-width: 820px">Headcount is an accountability aid for coaches and staff. It doesn't replace ski patrol, emergency services or your club's incident procedures, and a roll call mark doesn't prove where an athlete is.</p>
+<p style="margin: 24px 0 0; font-size: 14px; color: #4A5B70; max-width: 820px">Headcount is an accountability aid for coaches and staff. It doesn't replace ski patrol, emergency services or your club's emergency plan, and a roll call mark doesn't prove where an athlete is.</p>
 <p class="th-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
 </div>
 </section>
 
-<section id="features" style="padding: 88px 24px; background: #FFFFFF">
+<section id="no-signal" style="padding: 88px 24px; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto">
+<p style="margin: 0 0 12px; color: #2E5E8E; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">No signal, no problem</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; max-width: 760px">When the mountain has no signal, your team still works.</h2>
+<ol class="ns-steps">
+<li class="ns-step"><span class="ns-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><rect x="9.5" y="6.5" width="5" height="5" rx="1.2"/><path d="M11 18.5h2"/></svg></span><div><span class="ns-n">Step 1</span><p class="ns-t">Open roll call at the base</p><p class="ns-s">On iPhone, from the home-screen icon.</p><span class="ns-chip">Signal</span></div></li>
+<li class="ns-step"><span class="ns-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><path d="M9 8V3"/></svg></span><div><span class="ns-n">Step 2</span><p class="ns-t">Head up the mountain</p><span class="ns-chip">Signal</span></div></li>
+<li class="ns-step ns-off"><span class="ns-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-3M10 20v-6M15 20v-9M20 20V5"/><path d="M3 4l18 17"/></svg></span><div><span class="ns-n">Step 3</span><p class="ns-t">Signal drops</p><span class="ns-chip">No signal</span></div></li>
+<li class="ns-step ns-off"><span class="ns-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="m9 12 2 2 4-4"/></svg></span><div><span class="ns-n">Step 4</span><p class="ns-t">Take roll call on the phone</p><p class="ns-s">Marks are saved on the phone.</p><span class="ns-chip">3 athletes waiting</span></div></li>
+<li class="ns-step"><span class="ns-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><div><span class="ns-n">Step 5</span><p class="ns-t">Marks send automatically when signal returns</p><span class="ns-chip">Sent</span></div></li>
+</ol>
+<p style="margin: 24px 0 0; font-size: 14px; color: #4A5B70; max-width: 820px">Roll call, Headcount and the coach roster work without signal once they've been opened with signal. Unsent marks show as "athletes waiting" until they're sent.</p>
+</div>
+</section>
+
+<section id="features" style="padding: 88px 24px; background: #F6F8FB">
 <div style="max-width: 1200px; margin: 0 auto">
 <p style="margin: 0 0 12px; color: #2E5E8E; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">One platform</p>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">Everything the season needs.</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; max-width: 760px">Everything your ski program needs. One connected platform.</h2>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: #3A4B60; max-width: 760px">Ski Team Hub replaces the mix of spreadsheets, group chats, paper forms and clipboards.</p>
 <div class="feature-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 32px; margin-top: 44px">
 <div><h3 style="margin: 0; font-size: 18px">Manage the club</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Rosters, teams, calendar and news across every program.</p></div>
 <div><h3 style="margin: 0; font-size: 18px">Collect signed documents</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Registration and waivers, signed online with the time they were signed.</p></div>
@@ -254,18 +277,7 @@ Ski Team Hub</a>
 <div><h3 style="margin: 0; font-size: 18px">Attendance reports</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">See who came to what, by team and season.</p></div>
 <div><h3 style="margin: 0; font-size: 18px">Help on every page</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Every screen has a "How this works" button that explains that page for your role: coach, parent, office or admin. No training sessions or manuals.</p></div>
 </div>
-</div>
-</section>
-
-<section id="how" style="padding: 88px 24px; background: #F6F8FB">
-<div style="max-width: 1200px; margin: 0 auto">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px">How it works</h2>
-<ol style="list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<li style="background: #FFFFFF; border-radius: 14px; padding: 24px; border: 1px solid #E1E8F0"><span style="font-family: 'Space Grotesk', sans-serif; color: #F26A21; font-weight: 700; font-size: 28px">1</span><h3 style="margin: 8px 0 0; font-size: 18px">Set up your club</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Import your roster from a spreadsheet and create teams and staff.</p></li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 24px; border: 1px solid #E1E8F0"><span style="font-family: 'Space Grotesk', sans-serif; color: #F26A21; font-weight: 700; font-size: 28px">2</span><h3 style="margin: 8px 0 0; font-size: 18px">Invite families and coaches</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Everyone signs in with a one-time email link. No passwords, no app store.</p></li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 24px; border: 1px solid #E1E8F0"><span style="font-family: 'Space Grotesk', sans-serif; color: #F26A21; font-weight: 700; font-size: 28px">3</span><h3 style="margin: 8px 0 0; font-size: 18px">Run the season</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Registration, waivers, the calendar and news in one place.</p></li>
-<li style="background: #FFFFFF; border-radius: 14px; padding: 24px; border: 1px solid #E1E8F0"><span style="font-family: 'Space Grotesk', sans-serif; color: #F26A21; font-weight: 700; font-size: 28px">4</span><h3 style="margin: 8px 0 0; font-size: 18px">Take roll on training days</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Coaches add Ski Team Hub to their phone's home screen and mark attendance on the hill.</p></li>
-</ol>
+<p class="th-callout">Other platforms help manage teams and clubs. <strong>Ski Team Hub combines club management with mountain-specific athlete accountability.</strong></p>
 </div>
 </section>
 
@@ -317,24 +329,18 @@ Ski Team Hub</a>
 </div>
 <div class="rs-text"><h3>As a parent</h3>
 <ul>
-<li>See every child on one page, with what still needs registering or signing.</li>
+<li>One sign-in for every child: see them all on one page, with what still needs registering or signing.</li>
 <li>Update medical info and contact details.</li>
 <li>Check the calendar and team news.</li>
 </ul></div>
 </div>
 </div>
-<p style="margin: 24px 0 0; color: #3A4B60; line-height: 1.6; max-width: 760px; font-size: 17px">Also in the demo: <strong>Coach + parent</strong>, one sign-in that switches between both views; <strong>Program manager</strong>; and <strong>Athlete</strong>, their own team, schedule and news.</p>
+<p style="margin: 24px 0 0; color: #3A4B60; line-height: 1.6; max-width: 760px; font-size: 17px">Also in the demo: <strong>Athlete</strong>, their own team, schedule and news; <strong>Coach + parent</strong>, one sign-in that switches between both views; and <strong>Program manager</strong>. Families have one sign-in for every child.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 32px">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the demo</a><span style="font-size: 13px; color: #4A5B70">Or email testteamhub@gmail.com</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the live demo</a><span style="font-size: 13px; color: #4A5B70">Or email testteamhub@gmail.com</span></div>
 <p style="margin: 0; color: #4A5B70; font-size: 15px">Tell us a little about your club and we'll send the demo link and passcode.</p>
 </div>
 <p class="th-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
-</div>
-</section>
-
-<section style="padding: 56px 24px; background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto">
-<p style="margin: 0; color: #3A4B60; font-size: 17px">Run an outdoor youth program away from reliable signal, like mountain biking, Nordic or camps? Ski Team Hub's roll call and headcount fit there too.</p>
 </div>
 </section>
 
@@ -353,6 +359,18 @@ Ski Team Hub</a>
 </div>
 </section>
 
+<section id="how" style="padding: 88px 24px; background: #F6F8FB">
+<div style="max-width: 1200px; margin: 0 auto">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px">How it works</h2>
+<ol style="list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<li style="background: #FFFFFF; border-radius: 14px; padding: 24px; border: 1px solid #E1E8F0"><span style="font-family: 'Space Grotesk', sans-serif; color: #F26A21; font-weight: 700; font-size: 28px">1</span><h3 style="margin: 8px 0 0; font-size: 18px">Set up your club</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Import your roster from a spreadsheet and create teams and staff.</p></li>
+<li style="background: #FFFFFF; border-radius: 14px; padding: 24px; border: 1px solid #E1E8F0"><span style="font-family: 'Space Grotesk', sans-serif; color: #F26A21; font-weight: 700; font-size: 28px">2</span><h3 style="margin: 8px 0 0; font-size: 18px">Invite families and coaches</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Everyone signs in with a one-time email link. No passwords, no app store.</p></li>
+<li style="background: #FFFFFF; border-radius: 14px; padding: 24px; border: 1px solid #E1E8F0"><span style="font-family: 'Space Grotesk', sans-serif; color: #F26A21; font-weight: 700; font-size: 28px">3</span><h3 style="margin: 8px 0 0; font-size: 18px">Run the season</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Registration, waivers, the calendar and news in one place.</p></li>
+<li style="background: #FFFFFF; border-radius: 14px; padding: 24px; border: 1px solid #E1E8F0"><span style="font-family: 'Space Grotesk', sans-serif; color: #F26A21; font-weight: 700; font-size: 28px">4</span><h3 style="margin: 8px 0 0; font-size: 18px">Take roll on training days</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Coaches add Ski Team Hub to their phone's home screen and mark attendance on the hill.</p></li>
+</ol>
+</div>
+</section>
+
 <section id="about" style="padding: 88px 24px; background: #FFFFFF">
 <div style="max-width: 760px; margin: 0 auto">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">Who's behind Ski Team Hub</h2>
@@ -363,13 +381,14 @@ Ski Team Hub</a>
 </div>
 </section>
 
-<section id="faq" style="padding: 88px 24px; background: #FFFFFF">
+<section id="faq" style="padding: 88px 24px; background: #F6F8FB">
 <div style="max-width: 860px; margin: 0 auto">
 <h2 style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 40px">Questions</h2>
 <details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">Does it really work without signal?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">Yes, for roll call, Headcount and the coach roster. Open them once with signal, at the base for example. On iPhone, add Ski Team Hub to the home screen so the saved copies are kept.</p></details>
 <details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">Do coaches and parents need to install an app?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">No. Ski Team Hub works in any phone browser. Adding it to the home screen takes a minute and needs no app store.</p></details>
 <details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">Who can see medical information?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">Parents enter and update it. Coaches see it only for athletes on their own teams; office staff see what their role allows. It's encrypted in the database.</p></details>
 <details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">How will coaches and parents learn to use it?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">Every page has a "How this works" button that opens a short guide for that page, written for the person's role. There's a full Help guide too, and a Feedback button on every screen for questions.</p></details>
+<details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">Does it work for other outdoor programs?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">Yes. If you run an outdoor youth program away from reliable signal, like mountain biking, Nordic or camps, Ski Team Hub's roll call and headcount fit there too.</p></details>
 <details style="border-bottom: 1px solid #E1E8F0; padding: 18px 0"><summary style="font-weight: 600; font-size: 18px; cursor: pointer">How do we get started?</summary><p style="margin: 12px 0 0; line-height: 1.65; color: #3A4B60">We import your roster from a spreadsheet, set up teams and staff, and start with one or two teams before the whole club.</p></details>
 <p class="th-top"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
 </div>
@@ -377,11 +396,11 @@ Ski Team Hub</a>
 
 <section id="demo" style="padding: 96px 24px; background: #EAF1F8">
 <div style="max-width: 760px; margin: 0 auto; text-align: center">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">See Ski Team Hub on a training day.</h2>
-<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #3A4B60">Try the demo with sample data, or talk to us about a pilot for your club.</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Run your club. Account for your athletes. Be ready for the mountain.</h2>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #3A4B60">Try the live demo with sample data, or talk to us about bringing Ski Team Hub to your club.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 32px">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the demo</a><span style="font-size: 13px; color: #4A5B70">Or email testteamhub@gmail.com</span></div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform" target="_blank" rel="noopener" style="border: 1px solid #1F3A5F; color: #0E1F38; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Talk to us</a><span style="font-size: 13px; color: #4A5B70">Or email testteamhub@gmail.com</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the live demo</a><span style="font-size: 13px; color: #4A5B70">Or email testteamhub@gmail.com</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Pilot+for+my+club" target="_blank" rel="noopener" style="border: 1px solid #1F3A5F; color: #0E1F38; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a><span style="font-size: 13px; color: #4A5B70">Or email testteamhub@gmail.com</span></div>
 </div>
 </div>
 </section>
