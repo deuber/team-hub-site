@@ -1,0 +1,31 @@
+# Site tests
+
+Browser tests for `index.html`. They drive headless Google Chrome over the DevTools protocol. There are no packages to install: you only need Node 22 or later and Chrome.
+
+## Run
+
+From the repo root:
+
+```sh
+node tests/run.mjs            # all suites; exits 1 if any check fails
+node tests/form.mjs           # or a single suite
+```
+
+The run takes about a minute and a half.
+
+| Suite | Checks |
+| --- | --- |
+| `interactions.mjs` | Hero roll call preview (offline marks, "✓ N marks sent" banner and fade, toggle nudge, undo, reset), headcount preview, role tabs by keyboard, sticky compact header. At 390px and 1280px. |
+| `form.mjs` | Demo request form: validation, the fields sent to the Google Form, network failure and retry, the thank-you message for each interest, the honeypot, and where the hero button scrolls. |
+| `interest.mjs` | Every button that leads to the form scrolls there and ticks the right interest. None opens the Google Form directly. |
+| `fold.mjs` | Header fits on one line and both hero buttons show without scrolling, from 320×568 up to 1280×800. |
+
+`form.mjs` intercepts every request to docs.google.com and answers it inside the browser, so the tests never submit anything to the real form.
+
+## Options
+
+Set these as environment variables:
+
+- `SHOTS=dir` saves screenshots of the previews, the form and each fold size into `dir`.
+- `PAGE=url` tests another copy of the page, for example `PAGE=https://skiteamhub.com node tests/interest.mjs`. Don't point `form.mjs` at a copy whose form posts somewhere other than docs.google.com, because only Google requests are intercepted.
+- `CHROME=path` sets where Chrome is, if it isn't in `/Applications`.

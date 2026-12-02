@@ -695,7 +695,7 @@ Ski Team Hub</a>
     }
     drForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      drError.hidden = true;
+      drError.hidden = true; drError.textContent = '';
       checkBoxes();
       if (!drForm.reportValidity()) return;
       if (drForm.website.value) { done(); return; }   // honeypot: bots fill it; nothing is sent

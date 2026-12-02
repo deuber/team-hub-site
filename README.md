@@ -7,3 +7,5 @@ This is a single static page (`index.html`) with no build step, served by GitHub
 DNS is at Cloudflare and must stay "DNS only" (not proxied) so GitHub can renew the HTTPS certificate.
 
 Search engines may index the page: `robots.txt` allows everything and points to `sitemap.xml`. The demo app (demo.skiteamhub.com) is separate and stays `noindex`.
+
+Browser tests live in `tests/` (`node tests/run.mjs`; see `tests/README.md`).
