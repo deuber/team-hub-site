@@ -1,6 +1,6 @@
-# Team Hub site
+# Ski Team Hub site
 
-Marketing page for Team Hub, team management for ski and snowboard clubs.
+Marketing page for Ski Team Hub, team management for ski and snowboard clubs.
 
 This is a single static page (`index.html`) with no build step, served by GitHub Pages from the `main` branch at https://deuber.github.io/team-hub-site.
 
