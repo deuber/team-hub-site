@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Ski Team Hub favicon: the app icon's shield and mountain, without the skiers (they blur at 16px). -->
+  <rect width="32" height="32" rx="6" fill="#012458"/>
+  <path d="M16 3.6 L27.2 8.2 V16.4 C27.2 22.6 22.4 26.6 16 28.6 C9.6 26.6 4.8 22.6 4.8 16.4 V8.2 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M6.4 21.6 L11.2 15.2 L12.9 16.6 L16.2 8.6 L19.9 15.6 L21.4 14.4 L25.6 21.6 Z" fill="#29b8fe"/>
+  <path d="M6.4 21.6 L11.2 15.2 L12.9 16.6 L16.2 8.6 L14.8 21.6 Z" fill="#fff"/>
+</svg>
