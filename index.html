@@ -121,25 +121,10 @@ section[id]{scroll-margin-top:76px}
 .rs-text{flex:1 1 280px;min-width:0}
 .rs-text h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px}
 .rs-text ul{margin:12px 0 0;padding-left:20px;line-height:1.7;color:#3A4B60}
-.mk-phone{flex:none;width:250px;max-width:100%;background:#FFFFFF;border:6px solid #1F3A5F;border-radius:30px;padding:12px;font-size:12px;color:#0E1F38}
-.mk-laptop{flex:0 1 440px;min-width:0;font-size:12px;color:#0E1F38}
-.mk-screen{border:8px solid #1F3A5F;border-radius:12px 12px 0 0;background:#FFFFFF;padding:12px}
-.mk-base{height:12px;background:#C9D6E6;border-radius:0 0 12px 12px;margin:0 -16px}
-.mk-h{margin:0 0 2px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
-.mk-sub{margin:0 0 8px;color:#4A5B70}
-.mk-card{border:1px solid #E1E8F0;border-radius:10px;padding:8px 10px;margin-top:6px}
-.mk-card p{margin:0}
-.mk-card p+p{margin-top:3px;color:#4A5B70}
-.mk-chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;margin:4px 4px 0 0}
-.mk-g{background:#E3F4E8;color:#1D6B3A}.mk-a{background:#FFF1D6;color:#7A4A00}.mk-r{background:#FBE6E6;color:#9B1C1C}
-.mk-nav{display:flex;margin-top:10px;border-top:1px solid #E1E8F0;padding-top:8px;text-align:center;font-weight:600;color:#4A5B70}
-.mk-nav span{flex:1}.mk-nav .on{color:#0E1F38}.mk-nav .hc{color:#B42318;margin:0}
-.mk-bar{display:flex;justify-content:space-between;background:#0E1F38;color:#FFFFFF;margin:-12px -12px 10px;padding:8px 12px;font-weight:600}
-.mk-bar span+span{color:#C9D6E6;font-weight:500}
-.mk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.mk-tile{background:#F6F8FB;border-radius:8px;padding:8px}
-.mk-tile b{display:block;font-family:'Space Grotesk',sans-serif;font-size:18px}
-.mk-tile span{color:#4A5B70}
+.shot-phone{flex:none;display:block;width:250px;max-width:100%;height:auto;border:6px solid #1F3A5F;border-radius:30px;background:#FFFFFF}
+.shot-laptop{flex:0 1 600px;min-width:0}
+.shot-laptop img{display:block;width:100%;height:auto;border:8px solid #1F3A5F;border-radius:12px 12px 0 0;background:#FFFFFF}
+.shot-laptop::after{content:"";display:block;height:12px;background:#C9D6E6;border-radius:0 0 12px 12px;margin:0 -16px}
 </style>
 </head>
 <body>
@@ -287,16 +272,10 @@ Ski Team Hub</a>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">See it for yourself</h2>
 <p style="margin: 14px 0 0; color: #3A4B60; line-height: 1.6; max-width: 760px; font-size: 17px">The demo is a sample club with 16 teams and made-up athletes and families. Pick a role and try Ski Team Hub the way that person would, on your phone or laptop. No sign-up needed, and nothing you do sends a real text or email.</p>
 <div class="th rs" id="rs">
-<p class="th-preview">Interactive preview · sample data</p>
+<p class="th-preview">Real screens from the demo · made-up data</p>
 <div class="rs-tabs" role="tablist" aria-label="Choose a role"><button type="button" role="tab" id="rs-tab-coach" aria-controls="rs-panel-coach" aria-selected="true" tabindex="0">Coach</button><button type="button" role="tab" id="rs-tab-office" aria-controls="rs-panel-office" aria-selected="false" tabindex="-1">Office</button><button type="button" role="tab" id="rs-tab-parent" aria-controls="rs-panel-parent" aria-selected="false" tabindex="-1">Parent</button></div>
 <div class="rs-panel" role="tabpanel" id="rs-panel-coach" aria-labelledby="rs-tab-coach" tabindex="0">
-<div class="mk-phone" role="img" aria-label="Sample coach screen: My teams, U12 roster with allergies and parent phone numbers, and Headcount in the bottom bar.">
-<p class="mk-h">My teams</p><p class="mk-sub">U12 · Gate training today, 9:00 AM</p>
-<div class="mk-card"><p><b>Maya Lindqvist</b> <span class="mk-chip mk-r">Allergy</span></p><p>Peanuts, EpiPen in pack</p><p>Parent: Erik · (555) 010-4410</p></div>
-<div class="mk-card"><p><b>Leo Barros</b></p><p>Parent: Ana · (555) 010-7782</p></div>
-<div class="mk-card"><p><b>Ava Chen</b> <span class="mk-chip mk-r">Allergy</span></p><p>Bee stings</p><p>Parent: Wei · (555) 010-3305</p></div>
-<div class="mk-nav"><span>Roll call</span><span class="on">My teams</span><span class="hc">Headcount</span></div>
-</div>
+<img class="shot-phone" src="img/demo-coach.jpg" width="250" height="541" loading="lazy" alt="Demo coach screen, My teams: the U10 team roster with an allergy flag, parents' phone numbers and an emergency contact, and Roll call, Headcount and Calendar in the bottom bar.">
 <div class="rs-text"><h3>As a coach</h3>
 <ul>
 <li>Open Roll call, turn on airplane mode, and mark athletes. Watch them send when signal returns.</li>
@@ -305,13 +284,7 @@ Ski Team Hub</a>
 </ul></div>
 </div>
 <div class="rs-panel" role="tabpanel" id="rs-panel-office" aria-labelledby="rs-tab-office" tabindex="0" hidden>
-<div class="mk-laptop" role="img" aria-label="Sample office screen: registrations, waivers and attendance totals, and the Outbox of texts and emails."><div class="mk-screen">
-<div class="mk-bar"><span>Ski Team Hub · Office</span><span>Season 2026–27</span></div>
-<div class="mk-tiles"><div class="mk-tile"><b>142/160</b><span>Registered</span></div><div class="mk-tile"><b>131/160</b><span>Waivers signed</span></div><div class="mk-tile"><b>87%</b><span>Attendance this week</span></div></div>
-<p class="mk-h" style="margin-top:12px;font-size:14px">Outbox</p>
-<div class="mk-card"><p><b>Text</b> · U12 coaches</p><p>Emergency check-in: reply All here or Someone's missing.</p></div>
-<div class="mk-card"><p><b>Email</b> · U10 families</p><p>Saturday training starts at 10:00 AM this week.</p></div>
-</div><div class="mk-base"></div></div>
+<div class="shot-laptop"><img src="img/demo-office.jpg" width="600" height="375" loading="lazy" alt="Demo office screen, Program overview: athlete, team, family and coach totals, today's training sessions, and what needs attention, such as registrations to review and code of conduct still to sign."></div>
 <div class="rs-text"><h3>As the office</h3>
 <ul>
 <li>Start an emergency check-in and see which groups have confirmed.</li>
@@ -320,13 +293,7 @@ Ski Team Hub</a>
 </ul></div>
 </div>
 <div class="rs-panel" role="tabpanel" id="rs-panel-parent" aria-labelledby="rs-tab-parent" tabindex="0" hidden>
-<div class="mk-phone" role="img" aria-label="Sample parent screen: two children with registration and waiver status, the next event and club news.">
-<p class="mk-h">My family</p><p class="mk-sub">Brandt family</p>
-<div class="mk-card"><p><b>Ella Brandt</b> · U10</p><p><span class="mk-chip mk-g">Registered</span><span class="mk-chip mk-a">Waiver to sign</span></p></div>
-<div class="mk-card"><p><b>Finn Brandt</b> · U14</p><p><span class="mk-chip mk-a">Registration due Dec 15</span><span class="mk-chip mk-g">Medical info up to date</span></p></div>
-<div class="mk-card"><p><b>Next up</b></p><p>Sat, Dec 5 · U10 Gate training · 9:00 AM</p></div>
-<div class="mk-card"><p><b>News</b></p><p>Ski swap this Sunday at the lodge.</p></div>
-</div>
+<img class="shot-phone" src="img/demo-parent.jpg" width="250" height="541" loading="lazy" alt="Demo parent screen, My family: two children with their team, registration and code of conduct status, and their allergies and medical notes.">
 <div class="rs-text"><h3>As a parent</h3>
 <ul>
 <li>One sign-in for every child: see them all on one page, with what still needs registering or signing.</li>
