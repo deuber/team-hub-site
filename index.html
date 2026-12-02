@@ -67,7 +67,10 @@ section[id]{scroll-margin-top:76px}
 .dr-grid{max-width:1200px;margin:0 auto;display:grid;gap:48px;align-items:start}
 @media (min-width:900px){.dr-grid{grid-template-columns:5fr 6fr;gap:64px}}
 .dr-eyebrow{margin:0 0 12px;color:#8FB3D9;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-.dr h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.15}
+.dr-intro{max-width:760px;margin:0 auto 56px;text-align:center}
+.dr-intro h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,7.5vw,44px);line-height:1.1}
+.dr-intro p{margin:16px 0 0;font-size:18px;line-height:1.6;color:#C9D6E6}
+.dr-title{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,6.5vw,34px);line-height:1.15}
 .dr-lead{margin:16px 0 0;font-size:18px;line-height:1.6;color:#C9D6E6}
 .dr-steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
 .dr-steps li{display:flex;gap:14px;align-items:flex-start;line-height:1.55;color:#C9D6E6}
@@ -428,22 +431,15 @@ Ski Team Hub</a>
 </div>
 </section>
 
-<section id="demo" style="padding: 96px 24px; background: #EAF1F8">
-<div style="max-width: 760px; margin: 0 auto; text-align: center">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Run your club. Account for your athletes. Be ready for the mountain.</h2>
-<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #3A4B60">Try the live demo with sample data, or talk to me about bringing Ski Team Hub to your club.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 32px">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="#demo-request" data-interest="Try Demo" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the live demo</a><span style="font-size: 13px; color: #4A5B70">Or email hello@skiteamhub.com</span></div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="#demo-request" data-interest="Pilot for my club" style="border: 1px solid #1F3A5F; color: #0E1F38; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a><span style="font-size: 13px; color: #4A5B70">Or email hello@skiteamhub.com</span></div>
+<section id="demo-request" class="dr" aria-labelledby="dr-intro-title">
+<div class="dr-intro">
+<h2 id="dr-intro-title">Run your club. Account for your athletes. Be ready for the mountain.</h2>
+<p>Try the live demo with sample data, or talk to me about bringing Ski Team Hub to your club.</p>
 </div>
-</div>
-</section>
-
-<section id="demo-request" class="dr" aria-labelledby="dr-title">
 <div class="dr-grid">
 <div>
 <p class="dr-eyebrow">Bring Ski Team Hub to your club</p>
-<h2 id="dr-title">Try the demo or book a walkthrough</h2>
+<h3 id="dr-title" class="dr-title">Try the demo or book a walkthrough</h3>
 <p class="dr-lead">I'll show you Ski Team Hub on a phone and a laptop, with the demo club's made-up data, in the order that matters on a training day:</p>
 <ol class="dr-steps">
 <li><span class="dr-n">1</span><span><b>Headcount</b>The office starts an emergency check-in, coaches confirm their groups by text, and you see who hasn't confirmed.</span></li>
