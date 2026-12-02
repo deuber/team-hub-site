@@ -15,8 +15,7 @@ body{margin:0;background:#F6F8FB}
 a{color:#1F3A5F}a:hover{color:#0E1F38}
 </style>
 <style>html{scroll-behavior:smooth} @media (max-width: 640px) { h1 { font-size: 36px !important; } h2 { font-size: 30px !important; } }
-@media (max-width: 639.98px) { .nav-section { display: none; } .header-bar { flex-wrap: nowrap !important; gap: 12px !important; } .logo { white-space: nowrap; flex-shrink: 0; } }
-@media (max-width: 359.98px) { .header-bar { padding: 16px 14px !important; } .logo { font-size: 19px !important; gap: 8px !important; } .nav-demo { padding: 10px 12px !important; font-size: 14px; } }</style>
+@media (max-width: 639.98px) { .nav-section { display: none; } .header-bar { flex-wrap: nowrap !important; gap: 12px !important; } .logo { white-space: nowrap; flex-shrink: 0; } }</style>
 <style>
 .th [hidden]{display:none !important}
 .th-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -37,6 +36,9 @@ section[id]{scroll-margin-top:76px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto !important}}
 .th-top{margin:28px 0 0}
 .th-top a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#2E5E8E}
+/* narrow phones: keep logo and "Try the live demo" on one line (also when the header is compact) */
+@media (max-width:379.98px){.th-header .header-bar{padding-left:16px !important;padding-right:16px !important;gap:10px !important}.th-header .logo{font-size:19px !important;gap:8px !important}.th-header .logo-icon{width:28px;height:28px}.th-header .nav-demo{padding-left:12px !important;padding-right:12px !important;font-size:14px}}
+@media (max-width:339.98px){.th-header .header-bar{padding-left:12px !important;padding-right:12px !important;gap:8px !important}.th-header .logo{font-size:17px !important;gap:6px !important}.th-header .logo-icon{width:26px;height:26px}.th-header .nav-demo{padding-left:10px !important;padding-right:10px !important;font-size:13px}}
 /* no-signal story */
 .ns-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:12px}
 .ns-step{position:relative;display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border:1px solid #D5E1EE;border-radius:14px;padding:16px 18px}
@@ -141,7 +143,7 @@ Ski Team Hub</a>
 <a href="#try" class="nav-section" style="color: #C9D6E6; text-decoration: none">See it in action</a>
 <a href="#how" class="nav-section" style="color: #C9D6E6; text-decoration: none">How it works</a>
 <a href="#faq" class="nav-section" style="color: #C9D6E6; text-decoration: none">FAQ</a>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" class="nav-demo" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; white-space: nowrap">Try the demo</a>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" class="nav-demo" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 8px; font-weight: 600; white-space: nowrap">Try the live demo</a>
 </nav>
 </div>
 </header>
@@ -152,11 +154,11 @@ Ski Team Hub</a>
 <p style="margin: 0 0 16px; color: #8FB3D9; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">Run your club. Account for your athletes. Be ready for the mountain.</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em">Account for every athlete on the mountain. Even when there's no signal.</h1>
 <p style="margin: 22px 0 0; font-size: 21px; line-height: 1.45; font-weight: 500; color: #FFFFFF; max-width: 580px">The team management and athlete accountability platform built for ski and snowboard clubs.</p>
-<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #C9D6E6; max-width: 580px">Run your whole program in one place, and give coaches the tools to take roll call offline, see critical athlete information and account for their groups on the mountain.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; margin-top: 32px">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the live demo</a><span style="font-size: 13px; color: #8FB3D9">Or email testteamhub@gmail.com</span></div>
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Pilot+for+my+club" target="_blank" rel="noopener" style="border: 1px solid #4A6A90; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a><span style="font-size: 13px; color: #8FB3D9">Or email testteamhub@gmail.com</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px">
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the live demo</a>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Pilot+for+my+club" target="_blank" rel="noopener" style="border: 1px solid #4A6A90; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a>
 </div>
+<p style="margin: 10px 0 0; font-size: 13px; color: #8FB3D9">Or email testteamhub@gmail.com</p>
 <p style="margin: 28px 0 0; color: #8FB3D9; font-size: 14px">Built in Truckee, California.</p>
 </div>
 <div class="th" style="flex: 1 1 360px; display: flex; justify-content: center; min-width: 0">
