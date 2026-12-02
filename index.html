@@ -56,6 +56,54 @@ section[id]{scroll-margin-top:76px}
 @media (min-width:900px){.ns-steps{grid-template-columns:repeat(5,1fr);gap:20px}.ns-step{flex-direction:column}
 .ns-step:not(:last-child)::after{content:"";position:absolute;top:37px;right:-17px;width:14px;height:14px;border-top:2px solid #8FA9C6;border-right:2px solid #8FA9C6;transform:rotate(45deg) scale(.7)}}
 .th-callout{margin:44px 0 0;border-left:4px solid #F26A21;border-radius:0 12px 12px 0;padding:20px 24px;font-size:19px;background:#FFFFFF;line-height:1.55;color:#0E1F38;max-width:900px}
+/* demo request form */
+.dr{padding:88px 24px;background:#0E1F38;color:#FFFFFF;border-bottom:1px solid #1F3A5F}
+.dr-grid{max-width:1200px;margin:0 auto;display:grid;gap:48px;align-items:start}
+@media (min-width:900px){.dr-grid{grid-template-columns:5fr 6fr;gap:64px}}
+.dr-eyebrow{margin:0 0 12px;color:#8FB3D9;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.dr h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.15}
+.dr-lead{margin:16px 0 0;font-size:18px;line-height:1.6;color:#C9D6E6}
+.dr-steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.dr-steps li{display:flex;gap:14px;align-items:flex-start;line-height:1.55;color:#C9D6E6}
+.dr-steps b{display:block;color:#FFFFFF;font-weight:600}
+.dr-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1F3A5F;color:#FFB585;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px}
+.dr-steps li:first-child .dr-n{background:#B42318;color:#FFFFFF}
+.dr-alt{margin:24px 0 0;color:#8FB3D9;font-size:15px}
+.dr-alt a{color:#FFFFFF}
+.dr-card{background:#FFFFFF;color:#0E1F38;border-radius:18px;padding:28px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+@media (max-width:479.98px){.dr-card{padding:22px 18px}}
+.dr-card h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px}
+.dr-req-note{margin:6px 0 0;font-size:13px;color:#4A5B70}
+.dr-form{display:grid;gap:18px;margin-top:20px}
+@media (min-width:560px){.dr-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+.dr-two{display:grid;gap:18px}
+.dr-field label,.dr-fieldset legend{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.dr-star{color:#B42318;margin-left:2px}
+.dr-field input,.dr-field select{box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:#0E1F38;background:#FFFFFF;border:1px solid #9FB2C8;border-radius:10px}
+.dr-field select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231F3A5F' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.dr-field input:focus,.dr-field select:focus,.dr-check input:focus-visible+span{outline:3px solid #F26A21;outline-offset:1px;border-color:#1F3A5F}
+.dr-fieldset{border:0;margin:0;padding:0;min-width:0}
+.dr-checks{display:flex;flex-wrap:wrap;gap:8px}
+.dr-check{position:relative;display:inline-flex}
+.dr-check input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.dr-check span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid #9FB2C8;border-radius:10px;font-size:15px;cursor:pointer}
+.dr-check span::before{content:"";width:18px;height:18px;border:2px solid #4A6A90;border-radius:5px;flex:none;box-sizing:border-box}
+.dr-check input:checked+span{border-color:#1F3A5F;background:#EAF1F8;font-weight:600}
+.dr-check input:checked+span::before{background:#1F3A5F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center no-repeat;border-color:#1F3A5F}
+.dr-hp{position:absolute !important;left:-10000px !important;width:1px;height:1px;overflow:hidden}
+.dr-submit{width:100%;min-height:54px;border:0;border-radius:10px;background:#F26A21;color:#FFFFFF;font:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.dr-submit:hover{background:#DB5A15}
+.dr-submit:focus-visible{outline:3px solid #0E1F38;outline-offset:2px}
+.dr-submit[disabled]{opacity:.7;cursor:default}
+.dr-fine{margin:0;font-size:13px;line-height:1.5;color:#4A5B70}
+.dr-fine a{color:#1F3A5F}
+.dr-error{margin:0;padding:12px 14px;border-radius:10px;background:#FBE6E6;color:#9B1C1C;font-size:15px;line-height:1.5}
+.dr-error a{color:#9B1C1C;font-weight:600}
+.dr-done{padding:8px 0}
+.dr-done h3{display:flex;align-items:center;gap:10px}
+.dr-done h3::before{content:"";width:28px;height:28px;border-radius:50%;flex:none;background:#1F7A45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11'%3E%3Cpath d='M1 5.5l4 4L13 1.5' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") center no-repeat}
+.dr-done p{margin:10px 0 0;font-size:17px;line-height:1.6;color:#3A4B60}
+.dr [hidden]{display:none !important}
 /* hero roll call */
 .rc-wrap{width:302px;max-width:100%}
 .rc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
@@ -159,7 +207,7 @@ Ski Team Hub</a>
 <p class="hero-sub" style="margin: 22px 0 0; font-size: 21px; line-height: 1.45; font-weight: 500; color: #FFFFFF; max-width: 580px">Ski Team Hub helps ski and snowboard clubs run their whole program, and helps coaches account for every athlete on the hill, even with no cell service.</p>
 <div class="hero-ctas" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px">
 <a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the live demo</a>
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Pilot+for+my+club" target="_blank" rel="noopener" style="border: 1px solid #4A6A90; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a>
+<a href="#demo-request" style="border: 1px solid #4A6A90; color: #FFFFFF; text-decoration: none; padding: 15px 24px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a>
 </div>
 <p style="margin: 10px 0 0; font-size: 13px; color: #8FB3D9">Or email hello@skiteamhub.com</p>
 <p style="margin: 28px 0 0; color: #8FB3D9; font-size: 14px">Built in Truckee, California.</p>
@@ -317,7 +365,7 @@ Ski Team Hub</a>
 </div>
 </section>
 
-<section style="padding: 88px 24px; background: #0E1F38; color: #FFFFFF">
+<section id="privacy" style="padding: 88px 24px; background: #0E1F38; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
 <h2 style="flex: 1 1 320px; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">Privacy built for kids' data</h2>
 <ul style="flex: 2 1 480px; margin: 0; padding-left: 20px; line-height: 1.75; color: #C9D6E6; font-size: 17px">
@@ -373,7 +421,62 @@ Ski Team Hub</a>
 <p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #3A4B60">Try the live demo with sample data, or talk to us about bringing Ski Team Hub to your club.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 32px">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Try+Demo" target="_blank" rel="noopener" style="background: #F26A21; color: #FFFFFF; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Try the live demo</a><span style="font-size: 13px; color: #4A5B70">Or email hello@skiteamhub.com</span></div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/viewform?usp=pp_url&amp;entry.1633690277=Pilot+for+my+club" target="_blank" rel="noopener" style="border: 1px solid #1F3A5F; color: #0E1F38; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a><span style="font-size: 13px; color: #4A5B70">Or email hello@skiteamhub.com</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><a href="#demo-request" style="border: 1px solid #1F3A5F; color: #0E1F38; text-decoration: none; padding: 15px 26px; border-radius: 10px; font-weight: 600; font-size: 16px">Bring Ski Team Hub to your club</a><span style="font-size: 13px; color: #4A5B70">Or email hello@skiteamhub.com</span></div>
+</div>
+</div>
+</section>
+
+<section id="demo-request" class="dr" aria-labelledby="dr-title">
+<div class="dr-grid">
+<div>
+<p class="dr-eyebrow">Bring Ski Team Hub to your club</p>
+<h2 id="dr-title">See it in a 20-minute walkthrough</h2>
+<p class="dr-lead">We'll show you Ski Team Hub on a phone and a laptop, with the demo club's made-up data, in the order that matters on a training day:</p>
+<ol class="dr-steps">
+<li><span class="dr-n">1</span><span><b>Headcount</b>The office starts an emergency check-in, coaches confirm their groups by text, and you see who hasn't confirmed.</span></li>
+<li><span class="dr-n">2</span><span><b>Offline roll call</b>Marks taken on the hill with no cell service, sent when service returns.</span></li>
+<li><span class="dr-n">3</span><span><b>Critical athlete information</b>Allergies, medical notes and parents' numbers, for each coach's own athletes.</span></li>
+<li><span class="dr-n">4</span><span><b>Running the club</b>Registration, waivers, code of conduct and family updates.</span></li>
+</ol>
+<p class="dr-alt">Then we'll talk about starting with one or two teams.</p>
+<p class="dr-alt">Or email <a href="mailto:hello@skiteamhub.com">hello@skiteamhub.com</a></p>
+</div>
+<div class="dr-card">
+<div id="dr-form-wrap">
+<h3>Request a walkthrough</h3>
+<p class="dr-req-note">Fields marked <span class="dr-star" aria-hidden="true">*</span><span class="th-sr">with an asterisk</span> are required.</p>
+<form class="dr-form" id="dr-form" novalidate>
+<div class="dr-two">
+<div class="dr-field"><label for="dr-name">Name<span class="dr-star" aria-hidden="true">*</span></label><input id="dr-name" name="name" type="text" autocomplete="name" required></div>
+<div class="dr-field"><label for="dr-email">Email<span class="dr-star" aria-hidden="true">*</span></label><input id="dr-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+</div>
+<div class="dr-two">
+<div class="dr-field"><label for="dr-club">Club or program<span class="dr-star" aria-hidden="true">*</span></label><input id="dr-club" name="club" type="text" autocomplete="organization" required></div>
+<div class="dr-field"><label for="dr-role">Your role<span class="dr-star" aria-hidden="true">*</span></label><select id="dr-role" name="role" required>
+<option value="" selected disabled>Choose your role</option>
+<option>Club Director</option>
+<option>Coach</option>
+<option>Office/admin</option>
+<option>Parent</option>
+<option>Other</option>
+</select></div>
+</div>
+<fieldset class="dr-fieldset"><legend>What are you interested in?<span class="dr-star" aria-hidden="true">*</span></legend>
+<div class="dr-checks">
+<label class="dr-check"><input type="checkbox" name="interest" value="Try Demo"><span>Try Demo</span></label>
+<label class="dr-check"><input type="checkbox" name="interest" value="Pilot for my club" checked><span>Pilot for my club</span></label>
+<label class="dr-check"><input type="checkbox" name="interest" value="Just Curious"><span>Just Curious</span></label>
+</div></fieldset>
+<div class="dr-hp" aria-hidden="true"><label for="dr-website">Leave this empty</label><input id="dr-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="dr-error" id="dr-error" role="alert" hidden></p>
+<button type="submit" class="dr-submit" id="dr-submit">Request a walkthrough</button>
+<p class="dr-fine">We only use this to reply to your request. No mailing lists. <a href="#privacy">How we handle data</a></p>
+</form>
+</div>
+<div class="dr-done" id="dr-done" tabindex="-1" hidden>
+<h3>Request sent</h3>
+<p>Thanks — I'll reply within a day from hello@skiteamhub.com.</p>
+</div>
 </div>
 </div>
 </section>
@@ -541,6 +644,42 @@ Ski Team Hub</a>
       if (n !== null) { e.preventDefault(); selectTab(tabs[n], true); }
     });
   });
+
+
+  /* ---------- demo request form → existing Google Form ---------- */
+  var drForm = document.getElementById('dr-form');
+  if (drForm) {
+    var GF = 'https://docs.google.com/forms/d/e/1FAIpQLSe1DMN6TilbQ_fRjMVvfwYNQpElvY3ozRbwdsL5BJEX5S6D5w/formResponse';
+    var FIELDS = { name: 'entry.1810121834', email: 'entry.1266354845', club: 'entry.538195223', role: 'entry.467391896', interest: 'entry.1633690277' };
+    var drSubmit = document.getElementById('dr-submit'), drError = document.getElementById('dr-error');
+    var boxes = Array.prototype.slice.call(drForm.querySelectorAll('input[name=interest]'));
+    function checkBoxes() {
+      var any = boxes.some(function (b) { return b.checked; });
+      boxes[0].setCustomValidity(any ? '' : 'Choose at least one.');
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', checkBoxes); });
+    function done() {
+      document.getElementById('dr-form-wrap').hidden = true;
+      var d = document.getElementById('dr-done'); d.hidden = false; d.focus();
+    }
+    function fail() {
+      drSubmit.disabled = false; drSubmit.textContent = 'Request a walkthrough';
+      drError.innerHTML = "Sorry, your request didn't send. Please try again, or email <a href=\"mailto:hello@skiteamhub.com\">hello@skiteamhub.com</a>.";
+      drError.hidden = false;
+    }
+    drForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      drError.hidden = true;
+      checkBoxes();
+      if (!drForm.reportValidity()) return;
+      if (drForm.website.value) { done(); return; }   // honeypot: bots fill it; nothing is sent
+      var body = new URLSearchParams();
+      ['name', 'email', 'club', 'role'].forEach(function (k) { body.append(FIELDS[k], drForm[k].value.trim()); });
+      boxes.forEach(function (b) { if (b.checked) body.append(FIELDS.interest, b.value); });
+      drSubmit.disabled = true; drSubmit.textContent = 'Sending…';
+      fetch(GF, { method: 'POST', mode: 'no-cors', body: body }).then(done, fail);
+    });
+  }
 
   /* ---------- compact sticky header ---------- */
   var header = document.querySelector('.th-header');
