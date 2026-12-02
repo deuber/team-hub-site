@@ -115,7 +115,11 @@ section[id]{scroll-margin-top:76px}
 .rc-wrap{width:302px;max-width:100%}
 .rc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 .rc-top .th-preview{color:#8FB3D9}
-.rc-hint{color:#8FB3D9;margin-bottom:8px}
+.rc-wrap .rc-hint{font-size:14px;line-height:1.4;letter-spacing:0;color:#E6EEF7;margin-bottom:10px}
+.rc-hint strong{color:#FFB585;font-weight:700}
+.rc-nudge .rc-track{box-shadow:0 0 0 3px rgba(255,181,133,.55);animation:rc-pulse 1.8s ease-out 4}
+@keyframes rc-pulse{0%{box-shadow:0 0 0 0 rgba(255,181,133,.8)}70%{box-shadow:0 0 0 10px rgba(255,181,133,0)}100%{box-shadow:0 0 0 3px rgba(255,181,133,.55)}}
+@media (prefers-reduced-motion:reduce){.rc-nudge .rc-track{animation:none}.rc-banner{transition:none !important}}
 .rc-switch{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;background:none;color:#FFFFFF;padding:0 4px;font-size:14px;font-weight:600}
 .rc-track{width:44px;height:26px;border-radius:13px;background:#4A6A90;position:relative;flex:none}
 .rc-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF}
@@ -125,7 +129,9 @@ section[id]{scroll-margin-top:76px}
 .rc-phone{background:#FFFFFF;color:#0E1F38;border-radius:34px;padding:12px;border:6px solid #1F3A5F}
 .rc-banner{border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;background:#FFF4E5;color:#8A4B00;margin-bottom:4px}
 .rc-banner.is-sending{background:#E8EFF7;color:#1F3A5F}
-.rc-banner.is-sent{background:#E3F4E8;color:#1D6B3A}
+.rc-banner.is-sent{background:#1F7A45;color:#FFFFFF}
+.rc-banner{transition:opacity .4s ease}
+.rc-banner.is-fading{opacity:0}
 .rc-banner small{font-size:12px;font-weight:500}
 .rc-title{margin:10px 6px 2px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
 .rc-sub{margin:0 6px 10px;font-size:13px;color:#4A5B70}
@@ -221,8 +227,8 @@ Ski Team Hub</a>
 </div>
 <div class="th" style="flex: 1 1 360px; display: flex; justify-content: center; min-width: 0">
 <div class="rc-wrap" id="rc" role="region" aria-label="Roll call preview">
-<p class="th-preview rc-hint">Try it: switch cell service off, mark a few athletes, then switch it back on.</p>
-<div class="rc-top"><p class="th-preview">Interactive preview · sample data</p><button type="button" class="rc-switch" id="rc-signal" role="switch" aria-checked="true"><span>Cell service</span><span class="rc-track" aria-hidden="true"><span class="rc-knob"></span></span><span class="rc-state" aria-hidden="true">On</span></button></div>
+<p class="th-preview rc-hint"><strong>Try it:</strong> switch cell service off, mark a few athletes, then switch it back on.</p>
+<div class="rc-top"><p class="th-preview">Interactive preview · sample data</p><button type="button" class="rc-switch rc-nudge" id="rc-signal" role="switch" aria-checked="true"><span>Cell service</span><span class="rc-track" aria-hidden="true"><span class="rc-knob"></span></span><span class="rc-state" aria-hidden="true">On</span></button></div>
 <div class="rc-phone">
 <div class="rc-banner" id="rc-banner" hidden></div>
 <p class="rc-title">Gate training</p>
@@ -510,7 +516,7 @@ Ski Team Hub</a>
     var counts = document.getElementById('rc-counts'), rest = document.getElementById('rc-rest');
     var undoBar = document.getElementById('rc-undo'), undoText = document.getElementById('rc-undo-text');
     var live = document.getElementById('rc-live');
-    var marks, online, pending, sendTimers = [], undo = null, phase = '';
+    var marks, online, pending, sendTimers = [], undo = null, phase = '', sentCount = 0;
     var LABEL = { present: 'Present', late: 'Late', absent: 'Absent' };
 
     function countText() {
@@ -534,7 +540,7 @@ Ski Team Hub</a>
         banner.hidden = false;
         banner.innerHTML = 'No cell service · ' + plural(pending.size, 'athlete', 'athletes') + ' waiting' + (pending.size ? '<small>Saved on phone</small>' : '');
       } else if (phase === 'sending') { banner.hidden = false; banner.classList.add('is-sending'); banner.textContent = 'Sending…'; }
-      else if (phase === 'sent') { banner.hidden = false; banner.classList.add('is-sent'); banner.textContent = 'All sent ✓'; }
+      else if (phase === 'sent' || phase === 'fading') { banner.hidden = false; banner.classList.add('is-sent'); if (phase === 'fading') banner.classList.add('is-fading'); banner.textContent = '✓ ' + plural(sentCount, 'mark', 'marks') + ' sent'; }
       else { banner.hidden = true; banner.textContent = ''; }
     }
     function clearSend() { sendTimers.forEach(clearTimeout); sendTimers = []; phase = ''; }
@@ -555,13 +561,18 @@ Ski Team Hub</a>
       });
     });
     sw.addEventListener('click', function () {
+      sw.classList.remove('rc-nudge');
       clearSend();
       online = !online;
       if (online && pending.size) {
         phase = 'sending'; render(); say(live, 'Cell service on. Sending…');
         sendTimers.push(setTimeout(function () {
-          pending.clear(); phase = 'sent'; render(); say(live, 'All sent.');
-          sendTimers.push(setTimeout(function () { phase = ''; render(); }, 2500));
+          sentCount = pending.size; pending.clear(); phase = 'sent'; render();
+          say(live, plural(sentCount, 'mark', 'marks') + ' sent.');
+          sendTimers.push(setTimeout(function () {
+            phase = 'fading'; render();
+            sendTimers.push(setTimeout(function () { phase = ''; render(); }, 400));
+          }, 3000));
         }, 1200));
       } else {
         render();
