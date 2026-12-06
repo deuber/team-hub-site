@@ -61,6 +61,15 @@ section[id]{scroll-margin-top:76px}
 .ns-off .ns-chip{background:#FFF4E5;color:#8A4B00}
 @media (min-width:900px){.ns-steps{grid-template-columns:repeat(5,1fr);gap:20px}.ns-step{flex-direction:column}
 .ns-step:not(:last-child)::after{content:"";position:absolute;top:37px;right:-17px;width:14px;height:14px;border-top:2px solid #8FA9C6;border-right:2px solid #8FA9C6;transform:rotate(45deg) scale(.7)}}
+.why{margin:32px 0 0;background:#FFFFFF;border:1px solid #DCE4EE;border-radius:16px;padding:24px 28px;max-width:1000px}
+.why h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;color:#0E1F38}
+.why-intro{margin:6px 0 0;color:#4A5B70;font-size:16px;line-height:1.55}
+.why ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px 32px}
+@media (min-width:720px){.why ul{grid-template-columns:1fr 1fr}}
+.why li{position:relative;padding-left:28px;line-height:1.55;color:#3A4B60}
+.why li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:#F26A21}
+.why li strong{display:block;color:#0E1F38}
+@media (max-width:479.98px){.why{padding:20px}}
 .th-callout{margin:44px 0 0;border-left:4px solid #F26A21;border-radius:0 12px 12px 0;padding:20px 24px;font-size:19px;background:#FFFFFF;line-height:1.55;color:#0E1F38;max-width:900px}
 /* demo request form */
 .dr{padding:88px 24px;background:#0E1F38;color:#FFFFFF;border-bottom:1px solid #1F3A5F}
@@ -323,6 +332,16 @@ Ski Team Hub</a>
 <p style="margin: 0 0 12px; color: #2E5E8E; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">One platform</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; max-width: 760px">Everything your ski program needs. One connected platform.</h2>
 <p style="margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: #3A4B60; max-width: 760px">Ski Team Hub replaces the mix of spreadsheets, group chats, paper forms and clipboards.</p>
+<div class="why">
+<h3>Why move off spreadsheets?</h3>
+<p class="why-intro">Spreadsheets are a fine place to start, and your roster import begins with one. A shared platform adds four things:</p>
+<ul>
+<li><strong>One roster, not several copies that drift apart.</strong>Every team, coach and family works from the same up-to-date list.</li>
+<li><strong>Each person sees only what their role needs.</strong>Medical info and family contacts aren't open to anyone with a link.</li>
+<li><strong>It works on the hill.</strong>Roll call keeps working without cell service and sends when service returns.</li>
+<li><strong>It doesn't depend on one person.</strong>No one has to be the only person who knows how the spreadsheets fit together.</li>
+</ul>
+</div>
 <div class="feature-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 32px; margin-top: 44px">
 <div><h3 style="margin: 0; font-size: 18px">Manage the club</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Rosters, teams, calendar and news across every program.</p></div>
 <div><h3 style="margin: 0; font-size: 18px">Collect signed documents</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Registration and waivers, signed online with the time they were signed.</p></div>
@@ -415,7 +434,7 @@ Ski Team Hub</a>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">Who's behind Ski Team Hub</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; margin-top: 24px">
 <img class="about-photo" src="img/david.jpg" width="200" height="250" alt="David Deuber in a green ski jacket, drinking from a water bottle on a snowy ridge above a lake" loading="lazy" style="display: block; flex: none; width: 200px; height: auto; border-radius: 14px">
-<p style="flex: 1 1 320px; margin: 0; color: #3A4B60; line-height: 1.6; font-size: 17px"><strong>Ski Team Hub is built by David Deuber</strong>, a software engineer and skier in Truckee, California. For many years I was a ski-team parent, from my kids' first season in the youth program all the way to competing at Nationals, so I've seen how much of a race-team day still runs on clipboards, group chats and spreadsheets. On a big mountain, cell service comes and goes, but knowing where every athlete is can't. After a career building and supporting software at Industrial Light &amp; Magic, DreamWorks Animation and Siemens, I built Ski Team Hub so coaches can take roll, see what matters and account for their group anywhere on the hill.</p>
+<p style="flex: 1 1 320px; margin: 0; color: #3A4B60; line-height: 1.6; font-size: 17px"><strong>Ski Team Hub is built by David Deuber</strong>, a software engineer and skier in Truckee, California. For many years I was a ski-team parent, from my kids' first season in the youth program all the way to competing at Nationals. Season after season I watched the club run on spreadsheets, email lists and group texts, with the same roster copied into several places and kept in step by a few volunteers who knew how it all fit together. I wanted one place for all of it. On a big mountain, cell service comes and goes, but knowing where every athlete is can't. After a career building and supporting software at Industrial Light &amp; Magic, DreamWorks Animation and Siemens, I built Ski Team Hub so coaches can take roll, see what matters and account for their group anywhere on the hill.</p>
 </div>
 </div>
 </section>
