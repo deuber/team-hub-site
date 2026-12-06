@@ -1,0 +1,22 @@
+#!/bin/sh
+# Runs the site's browser tests on each commit being pushed and stops the push if any fail.
+# It tests the exact commit (unpacked into a temp folder), not uncommitted edits in the working tree.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Skip in an emergency:   git push --no-verify
+
+zero=0000000000000000000000000000000000000000
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue          # deleting a branch: nothing to test
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/sth-prepush-XXXXXX")
+  git archive "$local_sha" | tar -x -C "$tmp"
+  if [ ! -f "$tmp/tests/run.mjs" ]; then rm -rf "$tmp"; continue; fi
+  echo "pre-push: testing $(git log -1 --format='%h %s' "$local_sha")"
+  if ! node "$tmp/tests/run.mjs"; then
+    echo ""
+    echo "pre-push: tests FAILED for $local_ref. Push stopped. Fix the failures and push again."
+    status=1
+  fi
+  rm -rf "$tmp"
+done
+exit $status

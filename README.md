@@ -8,4 +8,4 @@ DNS is at Cloudflare and must stay "DNS only" (not proxied) so GitHub can renew 
 
 Search engines may index the page: `robots.txt` allows everything and points to `sitemap.xml`. The demo app (demo.skiteamhub.com) is separate and stays `noindex`.
 
-Browser tests live in `tests/` (`node tests/run.mjs`; see `tests/README.md`).
+Browser tests live in `tests/` (`node tests/run.mjs`; see `tests/README.md`). A pre-push hook runs them and blocks the push if any fail; enable it once per clone with `git config core.hooksPath .githooks`.

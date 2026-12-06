@@ -20,6 +20,8 @@ export async function browser() {
     try { port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch { await sleep(100); }
   }
   if (!port) { proc.kill(); throw new Error('Chrome did not start (set CHROME to its path)'); }
+  process.on('exit', () => proc.kill());   // never leave Chrome running, even if a suite crashes
+  for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(1));   // runner timeout or Ctrl-C
   let target;
   for (let i = 0; i < 50 && !target; i++) {
     try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page'); } catch {}
@@ -33,7 +35,7 @@ export async function browser() {
     if (m.id && pending[m.id]) { pending[m.id](m); delete pending[m.id]; }
     if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description);
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(JSON.stringify(m.params.args));
-    if (m.method) listeners.forEach(f => f(m));
+    if (m.method) [...listeners].forEach(f => f(m));
   };
   const cmd = (method, params = {}) => new Promise(r => { const i = ++id; pending[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
   const ev = async expr => {
@@ -42,9 +44,25 @@ export async function browser() {
     return r.result.result.value;
   };
   await cmd('Runtime.enable'); await cmd('Page.enable');
+  // Resolves on the next DevTools event with this method (registered before the action that causes it).
+  const nextEvent = (method, timeout = 10000) => new Promise((res, rej) => {
+    const off = () => { const i = listeners.indexOf(f); if (i >= 0) listeners.splice(i, 1); };
+    const t = setTimeout(() => { off(); rej(new Error(`timed out waiting for ${method}`)); }, timeout);
+    const f = m => { if (m.method === method) { clearTimeout(t); off(); res(m.params); } };
+    listeners.push(f);
+  });
+  // Polls a page expression until it is truthy; throws with the last value if it never is.
+  const waitFor = async (expr, what = expr, timeout = 5000) => {
+    const end = Date.now() + timeout; let v;
+    while (Date.now() < end) { v = await ev(expr); if (v) return v; await sleep(25); }
+    throw new Error(`timed out waiting for ${what} (last value ${JSON.stringify(v)})`);
+  };
+  // Navigates and waits for the load event and web fonts, so layout is final.
   const load = async (width, height = 844, scale = 1) => {
     await cmd('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: width < 900 });
-    await cmd('Page.navigate', { url: PAGE }); await sleep(1200);
+    const loaded = nextEvent('Page.loadEventFired');
+    await cmd('Page.navigate', { url: PAGE }); await loaded;
+    await ev('document.fonts.ready.then(() => true)');
   };
   const shot = async (name, clip) => {
     if (!SHOTS) return;
@@ -53,7 +71,7 @@ export async function browser() {
     writeFileSync(join(SHOTS, name + '.png'), Buffer.from(r.result.data, 'base64'));
   };
   const close = () => { try { ws.close(); } catch {} proc.kill(); setTimeout(() => rmSync(profile, { recursive: true, force: true }), 500); };
-  return { cmd, ev, load, shot, close, errors, on: f => listeners.push(f) };
+  return { cmd, ev, load, shot, close, errors, waitFor, nextEvent, on: f => listeners.push(f) };
 }
 
 export function checker(suite) {
@@ -61,6 +79,7 @@ export function checker(suite) {
   const check = (name, got, want) => {
     const ok = JSON.stringify(got) === JSON.stringify(want);
     results.push({ ok, line: `${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : `  got=${JSON.stringify(got)} want=${JSON.stringify(want)}`}` });
+    if (process.env.VERBOSE) console.log('  ' + results.at(-1).line);   // live progress
   };
   const finish = () => {
     const failed = results.filter(r => !r.ok).length;

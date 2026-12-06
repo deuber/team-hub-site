@@ -11,7 +11,7 @@ node tests/run.mjs            # all suites; exits 1 if any check fails
 node tests/form.mjs           # or a single suite
 ```
 
-The run takes about a minute and a half.
+The run takes about a minute. The form suite waits for what the page does (focus moving, the thank-you or error appearing, scrolling ending) rather than fixed times, so it isn't thrown off by a slow machine.
 
 | Suite | Checks |
 | --- | --- |
@@ -26,10 +26,21 @@ The run takes about a minute and a half.
 
 Anything added to the hero must keep both hero buttons visible without scrolling at 320×568 (the smallest iPhone) and at 390×664 (a 390px iPhone with Safari's toolbars showing). `fold.mjs` checks both sizes, and prints how many pixels are left below the lower button, so you can see how close a change comes.
 
+## Pushing runs the tests
+
+`.githooks/pre-push` runs the whole suite on every commit you push and stops the push if anything fails. It tests the exact commit being pushed, not uncommitted edits. Turn it on once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+`git push --no-verify` skips it, for emergencies only.
+
 ## Options
 
 Set these as environment variables:
 
 - `SHOTS=dir` saves screenshots of the previews, the form and each fold size into `dir`.
 - `PAGE=url` tests another copy of the page, for example `PAGE=https://skiteamhub.com node tests/interest.mjs`. Don't point `form.mjs` at a copy whose form posts somewhere other than docs.google.com, because only Google requests are intercepted.
+- `VERBOSE=1` prints each check as it runs, which helps find where a suite stops.
 - `CHROME=path` sets where Chrome is, if it isn't in `/Applications`.
