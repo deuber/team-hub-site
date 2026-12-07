@@ -1,0 +1,29 @@
+# Backstop for the pre-push hook: runs the site's browser tests on every push to main,
+# including edits made on github.com and pushes with --no-verify.
+# It reports failures (red X and an email); it can't stop GitHub Pages from publishing.
+name: Site tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run browser tests
+        env:
+          CHROME: /usr/bin/google-chrome
+          CHROME_FLAGS: --no-sandbox
+        run: |
+          google-chrome --version
+          node tests/run.mjs

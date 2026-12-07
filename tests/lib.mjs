@@ -13,7 +13,9 @@ export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export async function browser() {
   const profile = mkdtempSync(join(tmpdir(), 'sth-test-'));
   // Port 0 lets Chrome pick a free port, so suites never collide with each other or with a stale Chrome.
-  const proc = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=0',
+  // CHROME_FLAGS adds flags, e.g. --no-sandbox on Linux CI runners.
+  const extra = (process.env.CHROME_FLAGS || '').split(/\s+/).filter(Boolean);
+  const proc = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=0', ...extra,
     '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore' });
   let port;
   for (let i = 0; i < 100 && !port; i++) {

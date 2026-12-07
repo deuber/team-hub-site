@@ -36,6 +36,8 @@ git config core.hooksPath .githooks
 
 `git push --no-verify` skips it, for emergencies only.
 
+As a backstop, GitHub Actions (`.github/workflows/site-tests.yml`) runs the same suite on every push to `main`, including edits made on github.com and `--no-verify` pushes. It can't stop GitHub Pages from publishing; it marks the commit with a red X and GitHub emails you. You can also run it by hand from the repo's Actions tab.
+
 ## Options
 
 Set these as environment variables:
@@ -43,4 +45,5 @@ Set these as environment variables:
 - `SHOTS=dir` saves screenshots of the previews, the form and each fold size into `dir`.
 - `PAGE=url` tests another copy of the page, for example `PAGE=https://skiteamhub.com node tests/interest.mjs`. Don't point `form.mjs` at a copy whose form posts somewhere other than docs.google.com, because only Google requests are intercepted.
 - `VERBOSE=1` prints each check as it runs, which helps find where a suite stops.
+- `CHROME_FLAGS='--no-sandbox'` passes extra flags to Chrome (CI on Linux uses this).
 - `CHROME=path` sets where Chrome is, if it isn't in `/Applications`.
