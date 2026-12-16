@@ -197,6 +197,7 @@ section[id]{scroll-margin-top:76px}
 .hc-note{margin:8px 0 0;font-size:12px;color:#4A5B70}
 .hero-new{display:inline-block;margin:12px 0 0;font-size:14px;font-weight:600;color:#FFC59E;text-decoration:none}
 .hero-new:hover{text-decoration:underline}
+.gl-intro{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}.gl-text{flex:1 1 420px;min-width:0}.gl-shot{flex:none;margin:0 auto;width:250px;max-width:100%}.gl-shot .shot-phone{border-color:#2A4A70}.gl-shot figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#8FB3D9;text-align:center}
 .gl-points{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .gl-points li{background:#16304F;border:1px solid #2A4A70;border-radius:14px;padding:22px}
 .gl-points h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px;color:#FFFFFF}
@@ -337,9 +338,18 @@ Ski Team Hub</a>
 
 <section id="locations" style="padding: 88px 24px; background: #0E1F38; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto">
-<p style="margin: 0 0 12px; color: #FFC59E; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">New on Headcount · Coach location</p>
+<p style="margin: 0 0 12px; color: #FFC59E; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">New on Headcount · Map and coach location</p>
+<div class="gl-intro">
+<div class="gl-text">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; max-width: 820px">Know where your groups are, the moment it matters.</h2>
 <p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #C9D6E6; max-width: 820px">On Headcount, the office sees each group's meeting point and, during a check-in, which groups have answered. When a coach taps <strong style="color: #FFFFFF">Share my location for 2 hours</strong>, their group's card also shows where the coach is: a pin with the time it was shared and a link to open it in Maps. Only staff see it, and it's deleted after 2 hours at most.</p>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #C9D6E6; max-width: 820px">During a check-in, a map at the top of Headcount shows every group at once: each pin by its group's answer, meeting points, and the hill's lifts and runs. Pins close together merge into a number you tap to zoom in, and a group with someone missing always shows on its own. The office can narrow it to one program, team or coach. Ski Team Hub serves the map itself, so no map company sees it.</p>
+</div>
+<figure class="gl-shot">
+<img class="shot-phone" src="img/demo-headcount-map.jpg" width="250" height="541" loading="lazy" alt="Demo office screen for the sample club Sierra Ridge Ski Team, Headcount during an emergency check-in: filter chips for All, Coach and each team, and a map of the hill with lift names, ski runs, numbered bubbles where groups are close together, and two red pins for a group with someone missing.">
+<figcaption>The demo's Headcount during a check-in. Sample club with made-up data; not affiliated with Palisades Tahoe. Map © OpenStreetMap contributors.</figcaption>
+</figure>
+</div>
 <ul class="gl-points">
 <li><h3>One tap, never tracking</h3><p>The coach always starts it. Ski Team Hub reads the phone's location once, for that share, and never in the background. Nobody can request a coach's location. Many coaches are volunteers and parents, and where they are is their own business. The office gets what it needs in an emergency, and nothing more.</p></li>
 <li><h3>Staff only</h3><p>Only the office and the team's adult coaches see it. Never parents, athletes or staff under 18.</p></li>
