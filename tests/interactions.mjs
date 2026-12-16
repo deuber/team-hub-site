@@ -50,9 +50,17 @@ for (const w of [390, 1280]) {
   await click('.hc-group[data-g="1"] [data-v=here]');
   await click('.hc-group[data-g="2"] [data-v=missing]');
   check(`${w} hc summary`, await ev(`document.getElementById('hc-summary').textContent`), '2 of 3 groups confirmed · 1 needs follow-up');
+  check(`${w} hc meeting point`, await ev(`document.querySelector('.hc-group[data-g="0"] .hc-meet').textContent`), 'Meeting point: Top of Falcon chair, 2:30 PM');
+  check(`${w} hc no pin yet`, await ev(`document.querySelector('.hc-group[data-g="0"] .hc-pin').hidden`), true);
+  await click('.hc-group[data-g="0"] .hc-share');
+  check(`${w} hc pin`, await ev(`[document.querySelector('.hc-group[data-g="0"] .hc-pin').hidden, document.querySelector('.hc-group[data-g="0"] .hc-pin').textContent, document.querySelector('.hc-group[data-g="0"] .hc-share').getAttribute('aria-pressed'), document.querySelector('.hc-group[data-g="1"] .hc-pin').hidden]`), [false, '📍 Coach · Shared just now · accurate to about 20 m · gone in 2 hours · Open in Maps', 'true', true]);
+  check(`${w} hc share keeps status`, await ev(`document.getElementById('hc-summary').textContent`), '2 of 3 groups confirmed · 1 needs follow-up');
   await shot(`${w}-headcount`, await ev(rectOf('#hc')));
   await click('#hc-reset');
   check(`${w} hc reset`, await ev(`[document.getElementById('hc-live').hidden, document.activeElement.id]`), [true, 'hc-start']);
+  await click('#hc-start');
+  check(`${w} hc reset clears pins`, await ev(`[...document.querySelectorAll('.hc-pin')].every(p => p.hidden && p.textContent === '') && [...document.querySelectorAll('.hc-share')].every(b => b.getAttribute('aria-pressed') === 'false')`), true);
+  await click('#hc-reset');
 
   // role tabs, keyboard
   await ev(`document.getElementById('rs-tab-coach').focus()`);

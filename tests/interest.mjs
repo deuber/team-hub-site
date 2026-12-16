@@ -7,7 +7,7 @@ for (const w of [390, 1280]) {
   check(`${w} default interest`, await ticked(), ['Pilot for my club']);
   // header, hero (2), "See it for yourself"
   check(`${w} buttons`, await ev(`[...document.querySelectorAll('a[data-interest]')].map(a=>a.textContent+'→'+a.getAttribute('href'))`),
-    ['Try the live demo→#demo-request', 'Try the live demo→#demo-request', 'Bring Ski Team Hub to your club→#demo-request', 'Try the live demo→#demo-request']);
+    ['Try the live demo→#demo-request', 'Try the live demo→#demo-request', 'Bring Ski Team Hub to your club→#demo-request', 'Try it in the demo→#demo-request', 'Try the live demo→#demo-request']);
   check(`${w} nothing opens the Google Form directly`, await ev(`[...document.querySelectorAll('a[href*="docs.google.com"]')].length`), 0);
   const n = await ev(`document.querySelectorAll('a[data-interest]').length`);
   for (let i = 0; i < n; i++) {
