@@ -28,6 +28,8 @@ const state = () => ev(`[document.getElementById('dr-done').hidden, document.get
 const notSending = () => ev(`document.getElementById('dr-submit').textContent==='Send request' && !document.getElementById('dr-submit').disabled`);
 const DONE_SHOWN = `!document.getElementById('dr-done').hidden`;
 const ERROR_SHOWN = `!document.getElementById('dr-error').hidden`;
+const video = () => ev(`(()=>{const v=document.getElementById('dr-done-video');return v.hidden?'hidden':v.textContent+'|'+v.querySelector('a').getAttribute('href')})()`);
+const VIDEO = 'While you wait, watch the 1-minute video.|#video';
 const decode = body => decodeURIComponent(body.replace(/\+/g, ' '));
 const ERR = "Sorry, your request didn't send. Please try again, or email hello@skiteamhub.com.";
 
@@ -61,7 +63,8 @@ for (const w of [390, 1280]) {
     check(`${w} request fields`, reqs[0] && [reqs[0].method, reqs[0].url, decode(reqs[0].body)],
       ['POST', GF, 'entry.1810121834=Test&entry.1266354845=a@b.co&entry.538195223=Club&entry.467391896=Coach&entry.1633690277=Try Demo&entry.1633690277=Pilot for my club']);
     check(`${w} thank-you after retry (old error hidden and cleared)`, [await state(), await ev(`[document.activeElement.id, document.getElementById('dr-done').textContent.trim().replace(/\\s+/g,' ')]`)],
-      [[false, true, ''], ['dr-done', "Request sent Thanks — I'll email you the demo link and passcode within a day."]]);
+      [[false, true, ''], ['dr-done', "Request sent Thanks — I'll email you the demo link and passcode within a day. While you wait, watch the 1-minute video."]]);
+    check(`${w} Try Demo + Pilot: video line shown`, await video(), VIDEO);
   }
 
   // a second failure is announced again: the alert's text is cleared on resend and re-inserted, not just un-hidden
@@ -83,6 +86,14 @@ for (const w of [390, 1280]) {
   await fill({ name: 'P', email: 'p@x.co', club: 'C' }); await role('Coach'); await submit();
   if (await until(`${w} pilot-only thank-you appears`, DONE_SHOWN))
     check(`${w} pilot-only thank-you`, [reqs.length, await ev(`document.getElementById('dr-done-text').textContent`)], [1, "Thanks — I'll reply within a day from hello@skiteamhub.com."]);
+  check(`${w} pilot-only: video line shown`, await video(), VIDEO);
+
+  // Just Curious only -> reply message and the video line
+  await load(w); reqs.length = 0;
+  await ev(`document.querySelectorAll('input[name=interest]').forEach(b=>{b.checked=b.value==='Just Curious';b.dispatchEvent(new Event('change'))})`);
+  await fill({ name: 'J', email: 'j@x.co', club: 'C' }); await role('Parent'); await submit();
+  if (await until(`${w} curious-only thank-you appears`, DONE_SHOWN))
+    check(`${w} curious-only thank-you and video line`, [await ev(`document.getElementById('dr-done-text').textContent`), await video()], ["Thanks — I'll reply within a day from hello@skiteamhub.com.", VIDEO]);
 
   // arriving via "Try the live demo" -> Try Demo only -> demo message (ticking happens synchronously on click)
   await load(w); reqs.length = 0;
@@ -91,6 +102,7 @@ for (const w of [390, 1280]) {
   if (await until(`${w} try-button thank-you appears`, DONE_SHOWN))
     check(`${w} try-button thank-you`, [reqs[0] && decode(reqs[0].body).split('&').filter(x => x.startsWith('entry.1633690277')), await ev(`document.getElementById('dr-done-text').textContent`)],
       [['entry.1633690277=Try Demo'], "Thanks — I'll email you the demo link and passcode within a day."]);
+  check(`${w} try-only: no video line`, await video(), 'hidden');
 
   // honeypot: fake success shown synchronously, nothing sent
   await load(w); reqs.length = 0;

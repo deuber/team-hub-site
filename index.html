@@ -597,6 +597,7 @@ Ski Team Hub</a>
 <div class="dr-done" id="dr-done" tabindex="-1" hidden>
 <h3>Request sent</h3>
 <p id="dr-done-text">Thanks — I'll reply within a day from hello@skiteamhub.com.</p>
+<p id="dr-done-video" hidden>While you wait, <a href="#video">watch the 1-minute video</a>.</p>
 </div>
 </div>
 </div>
@@ -811,6 +812,8 @@ Ski Team Hub</a>
       document.getElementById('dr-done-text').textContent = tryDemo
         ? "Thanks — I'll email you the demo link and passcode within a day."
         : "Thanks — I'll reply within a day from hello@skiteamhub.com.";
+      // Pilot for my club or Just Curious: point them to the video while they wait for a reply.
+      document.getElementById('dr-done-video').hidden = !boxes.some(function (b) { return b.checked && (b.value === 'Pilot for my club' || b.value === 'Just Curious'); });
       document.getElementById('dr-form-wrap').hidden = true;
       var d = document.getElementById('dr-done'); d.hidden = false; d.focus();
     }
