@@ -216,10 +216,10 @@ section[id]{scroll-margin-top:76px}
 .shot-laptop{flex:0 1 600px;min-width:0}
 .shot-laptop img{display:block;width:100%;height:auto;border:8px solid #1F3A5F;border-radius:12px 12px 0 0;background:#FFFFFF}
 .shot-laptop::after{content:"";display:block;height:12px;background:#C9D6E6;border-radius:0 0 12px 12px;margin:0 -16px}
-/* demo video: a still picture until someone presses play; only then is YouTube loaded */
+/* demo video: a still picture until someone presses play; only then is the video file loaded */
 .vid{position:relative;aspect-ratio:16/9;margin-top:28px;border-radius:16px;overflow:hidden;background:#0E1F38;box-shadow:0 18px 40px rgba(14,31,56,.18)}
 .vid-play{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.vid-play img,.vid iframe{display:block;width:100%;height:100%;border:0}
+.vid-play img,.vid video{display:block;width:100%;height:100%;border:0}
 .vid-play img{object-fit:cover}
 .vid-icon{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#F26A21;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
 .vid-play:hover .vid-icon{transform:scale(1.08)}
@@ -294,11 +294,10 @@ Ski Team Hub</a>
 <section id="video" style="padding: 72px 24px; background: #FFFFFF">
 <div style="max-width: 880px; margin: 0 auto">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">See it in a minute</h2>
-<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: #3A4B60">From the office in a web browser to the mountain on a phone.</p>
+<p style="margin: 12px 0 0; font-size: 19px; line-height: 1.5; color: #3A4B60">Coaches just coach: roll call and one-tap Share on the phone, while the office does the managing.</p>
 <div class="vid" id="vid">
-<button type="button" class="vid-play" id="vid-play"><img src="img/youtube-thumbnail.jpg" width="1280" height="720" alt="Ski Team Hub demo video: from the office to the mountain" loading="lazy"><span class="th-sr">Play the video (1 minute)</span><span class="vid-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFFFF"/></svg></span></button>
+<button type="button" class="vid-play" id="vid-play"><img src="img/video-thumbnail.jpg" width="1280" height="720" alt="Ski Team Hub video: coaches just coach" loading="lazy"><span class="th-sr">Play the video (1 minute)</span><span class="vid-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FFFFFF"/></svg></span></button>
 </div>
-<p style="margin: 12px 0 0; font-size: 15px"><a href="https://www.youtube.com/watch?v=0kC-RHuXmAo">Watch on YouTube</a></p>
 </div>
 </section>
 
@@ -836,18 +835,20 @@ Ski Team Hub</a>
     });
   }
 
-  /* ---------- demo video: YouTube loads only after a press on play ---------- */
+  /* ---------- demo video: the file loads only after a press on play ---------- */
   var vidPlay = document.getElementById('vid-play');
   if (vidPlay) {
     vidPlay.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/0kC-RHuXmAo?autoplay=1';
-      f.title = 'Ski Team Hub demo video';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      vidPlay.replaceWith(f);
-      f.focus();
+      var v = document.createElement('video');
+      v.src = 'video/coaches-just-coach.mp4';
+      v.poster = 'img/video-thumbnail.jpg';
+      v.title = 'Ski Team Hub video: coaches just coach';
+      v.controls = true;
+      v.playsInline = true;
+      vidPlay.replaceWith(v);
+      v.focus();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});   // if the browser blocks autoplay, the controls are there
     });
   }
 

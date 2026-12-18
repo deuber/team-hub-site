@@ -19,7 +19,7 @@ The run takes about a minute. The form suite waits for what the page does (focus
 | `form.mjs` | Demo request form: validation, the fields sent to the Google Form, network failure and retry, the thank-you message for each interest, the honeypot, and where the hero button scrolls. |
 | `interest.mjs` | Every button that leads to the form scrolls there and ticks the right interest. None opens the Google Form directly. |
 | `fold.mjs` | Header fits on one line and both hero buttons show without scrolling, from 320×568 up to 1280×800. It reports the room left on the two tightest screens. |
-| `video.mjs` | Demo video: the local thumbnail, alt text, 16:9 and rounded corners, the Watch on YouTube link; nothing from YouTube loads before play; pressing play swaps in the youtube-nocookie.com player. At 390px and 1280px. YouTube requests are answered inside the browser. |
+| `video.mjs` | Demo video: the local thumbnail, alt text, 16:9 and rounded corners, no links; the video file is on this site and loads only after play, when a `<video>` player with controls takes the picture's place; nothing from YouTube. At 390px and 1280px. |
 
 `form.mjs` intercepts every request to docs.google.com and answers it inside the browser, so the tests never submit anything to the real form.
 
