@@ -1,0 +1,12 @@
+# team-hub-site
+
+The marketing site for Ski Team Hub (skiteamhub.com).
+
+## Rules
+
+- Copy is first person and describes only what's live on the demo. A site PR merges only after its app PR is live.
+- Never name the pilot club. Real lift names need the "not affiliated with Palisades Tahoe" caption.
+- Use the same product wording as the app: coaches just coach; sharing is one pin, only when the coach taps; "cell service", not "signal"; no "emergency".
+- Anything on the site (images, video, voices, music, fonts) must allow commercial use. The video's narration is Piper's Joe voice (CC0), with the credit under the video.
+- The video is hosted on the site (`video/coaches-just-coach.mp4`), H.264 yuv420p with AAC audio, under 8 MB. No YouTube embeds.
+- Run `node tests/run.mjs` before pushing (the pre-push hook does this). Merging to main publishes the site.
