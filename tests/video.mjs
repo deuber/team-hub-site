@@ -27,6 +27,7 @@ for (const w of [390, 1280]) {
   if (w === 390) check(`390 full width of the content column`, await ev(`Math.round(document.getElementById('vid').getBoundingClientRect().width)`), 390 - 48);
   check(`${w} play button named`, await ev(`(()=>{const p=document.getElementById('vid-play');return [p.tagName, p.textContent, p.getBoundingClientRect().height>=44]})()`),
     ['BUTTON', 'Play the video (1 minute)', true]);
+  check(`${w} narration credit under the video`, await ev(`(()=>{const c=document.getElementById('vid-credit');return [c.textContent, c.previousElementSibling.id]})()`), ['Narration voice: Piper (Joe voice, CC0).', 'vid']);
   check(`${w} no links in the video section`, await ev(`document.querySelectorAll('#video a').length`), 0);
   check(`${w} before play: no player, video file not loaded`, [await ev(`document.querySelectorAll('#vid video, iframe').length`), mp4()], [0, []]);
   await shot(`${w}-video`, await ev(rectOf('#video')));
