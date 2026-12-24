@@ -69,6 +69,8 @@ section[id]{scroll-margin-top:76px}
 .why li{position:relative;padding-left:28px;line-height:1.55;color:#3A4B60}
 .why li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:#F26A21}
 .why li strong{display:block;color:#0E1F38}
+.why+.why{margin-top:16px}
+.why p.why-body{margin:12px 0 0;color:#3A4B60;font-size:16px;line-height:1.6}
 @media (max-width:479.98px){.why{padding:20px}}
 .th-callout{margin:44px 0 0;border-left:4px solid #F26A21;border-radius:0 12px 12px 0;padding:20px 24px;font-size:19px;background:#FFFFFF;line-height:1.55;color:#0E1F38;max-width:900px}
 /* demo request form */
@@ -416,6 +418,11 @@ Ski Team Hub</a>
 <li><strong>It works on the hill.</strong>Roll call keeps working without cell service and sends when service returns.</li>
 <li><strong>It doesn't depend on one person.</strong>No one has to be the only person who knows how the spreadsheets fit together.</li>
 </ul>
+</div>
+<div class="why" id="no-restored-versions">
+<h3>No more “who restored the old version?”</h3>
+<p class="why-body">With a shared spreadsheet, one fix can undo everyone's work. Someone restores yesterday's copy to undo a mistake, and every change made since then quietly disappears. Then the whole office wonders what was lost.</p>
+<p class="why-body">Ski Team Hub doesn't work like a file. Each change is its own small edit: one athlete moved to a group, one session's time changed, one roll call mark. Fixing one mistake never rolls back anyone else's work. Admins can see who changed what, and when, in the Audit log. If two coaches mark the same athlete on two phones with no cell service, the newest mark counts, the other is kept too, and roll call shows that the two phones disagreed, so nothing is lost.</p>
 </div>
 <div class="feature-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 32px; margin-top: 44px">
 <div><h3 style="margin: 0; font-size: 18px">Manage the club</h3><p style="margin: 8px 0 0; line-height: 1.6; color: #3A4B60">Rosters, teams, calendar and news across every program.</p></div>
