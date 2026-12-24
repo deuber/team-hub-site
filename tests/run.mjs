@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
-const suites = ['interactions', 'form', 'interest', 'fold', 'video'];
+const suites = ['interactions', 'form', 'interest', 'fold', 'video', 'refresh'];
 const LIMIT = 3 * 60 * 1000;   // a suite normally takes well under a minute; past this it's treated as hung
 const failed = [];
 for (const s of suites) {
