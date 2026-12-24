@@ -37,6 +37,7 @@ a{color:#1F3A5F}a:hover{color:#0E1F38}
 @media (max-width:899.98px){.th-compact .nav-section{display:none}.th-compact .header-bar{flex-wrap:nowrap !important}}
 section[id]{scroll-margin-top:76px}
 .why[id]{scroll-margin-top:76px}
+#moving-up{scroll-margin-top:112px}
 @media (min-width:640px){.about-photo{order:2}}
 @media (min-width:900px){.feature-grid{grid-template-columns:repeat(4,1fr) !important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto !important}}
@@ -871,6 +872,35 @@ Ski Team Hub</a>
       if (p && p.catch) p.catch(function () {});   // if the browser blocks autoplay, the controls are there
     });
   });
+
+  /* ---------- opened from a home-screen icon: get the latest version ----------
+     There's no reload button there, and the phone brings back the page as it was left. So on opening and on
+     coming back, ask the server when the page last changed, and reload if it's newer than this copy. Never
+     while a video is open or the request form is in use, and only once per version. */
+  if (navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
+    var inUse = function () {
+      var form = document.getElementById('dr-form'), done = document.getElementById('dr-done');
+      return Array.prototype.some.call(document.querySelectorAll('.vid video'), function (v) { return !v.ended; }) ||
+        (done && !done.hidden) ||
+        (form && (form.contains(document.activeElement) || Array.prototype.some.call(form.elements, function (f) {
+          return f.type === 'checkbox' || f.type === 'radio' ? f.checked !== f.defaultChecked : 'defaultValue' in f && f.value !== f.defaultValue;
+        })));
+    };
+    var checking = false;
+    var getLatest = function () {
+      if (checking || document.visibilityState !== 'visible' || inUse()) return;
+      checking = true;
+      fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+        var latest = r.ok && r.headers.get('Last-Modified');
+        if (!latest || !(Date.parse(latest) > Date.parse(document.lastModified)) || inUse()) return;
+        if (sessionStorage.getItem('reloadedFor') === latest) return;
+        sessionStorage.setItem('reloadedFor', latest);
+        location.reload();
+      }).catch(function () {}).then(function () { checking = false; });   // offline: keep showing this copy
+    };
+    document.addEventListener('visibilitychange', getLatest);
+    window.addEventListener('pageshow', getLatest);   // also runs on first opening
+  }
 
   /* ---------- compact sticky header ---------- */
   var header = document.querySelector('.th-header');
