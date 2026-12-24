@@ -30,7 +30,9 @@ for (const w of [390, 1280]) {
     ['BUTTON', 'Play the video (1 minute)', true]);
   check(`${w} narration credit under the video`, await ev(`(()=>{const c=document.getElementById('vid-credit');return [c.textContent, c.previousElementSibling.id]})()`), ['Narration voice: Piper (Joe voice, CC0).', 'vid']);
   check(`${w} note under the credit`, await ev(`(()=>{const n=document.getElementById('vid-note');return [n.textContent, n.previousElementSibling.id]})()`),
-    ["This video shows the big picture: what Ski Team Hub does and why it's different. I'm updating the app often right now, so some screens in the live demo may look a little different.", 'vid-credit']);
+    ["This video shows the big picture: what Ski Team Hub does and why it's different.", 'vid-credit']);
+  check(`${w} the "updating often" note comes last and covers both videos`, await ev(`(()=>{const n=document.getElementById('videos-note');return [n.textContent, n.previousElementSibling.id, n.nextElementSibling]})()`),
+    ["I'm updating the app often right now, so some screens in the live demo may look a little different from these videos.", 'vid2-credit', null]);
   check(`${w} no links in the video section`, await ev(`document.querySelectorAll('#video a').length`), 0);
   check(`${w} before play: no player, video file not loaded`, [await ev(`document.querySelectorAll('#vid video, iframe').length`), mp4()], [0, []]);
   check(`${w} second video: heading, line, credit, in order under the first`, await ev(`(()=>{const h=document.getElementById('moving-up'),v=document.getElementById('vid2');return [h.textContent, h.previousElementSibling.id, h.nextElementSibling.textContent, h.nextElementSibling.nextElementSibling===v, v.nextElementSibling.textContent, getComputedStyle(h).fontSize===getComputedStyle(document.querySelector('#video h2')).fontSize]})()`),
