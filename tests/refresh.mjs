@@ -11,7 +11,7 @@ const server = createServer(async (q, r) => {
   const path = q.url.split('?')[0];
   if (path === '/') {
     if (down) return q.socket.destroy();
-    q.method === 'HEAD' ? checks++ : pages++;
+    if (q.method === 'HEAD') checks++; else if (q.headers['sec-fetch-mode'] === 'navigate') pages++;   // pages: real page loads only
     const time = q.method === 'GET' && stale ? stale : changed;   // stale: a server still handing out the old page
     r.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'last-modified': new Date(time).toUTCString(), 'cache-control': 'max-age=600' });
     return r.end(q.method === 'HEAD' ? undefined : await readFile(new URL('index.html', root)));
@@ -31,12 +31,15 @@ const open = async (url = HOME) => {
   const loaded = b.nextEvent('Page.loadEventFired'); await cmd('Page.navigate', { url }); await loaded; await sleep(300);
 };
 const newVersion = () => { changed += 60000; };
-// Come back to the page, and say how many times it was loaded and checked because of that.
-const comeBack = async () => {
+// Leave for some minutes and come back; says how many times the page was loaded and checked because of that.
+const comeBack = async (minutes = 1) => {
   const p = pages, c = checks;
-  await ev(`document.dispatchEvent(new Event('visibilitychange'))`); await sleep(700);
+  await ev(`window.__vis='hidden';document.dispatchEvent(new Event('visibilitychange'));window.__skip=(window.__skip||0)+${minutes * 60000};window.__vis='';document.dispatchEvent(new Event('visibilitychange'))`);
+  await sleep(700);
   return [pages - p, checks - c];
 };
+// The test's own clock and visibility, and a retry that takes 1 second in place of a minute.
+await cmd('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{const real=Object.getOwnPropertyDescriptor(Document.prototype,'visibilityState').get,now=Date.now.bind(Date),st=window.setTimeout.bind(window);Date.now=()=>now()+(window.__skip||0);window.setTimeout=(f,ms,...a)=>st(f,ms===60000?1000:ms,...a);Object.defineProperty(document,'visibilityState',{get:()=>window.__vis||real.call(document)})})()` });
 
 await open(); newVersion();
 check('ordinary tab: never checks or reloads', await comeBack(), [0, 0]);
@@ -53,21 +56,30 @@ newVersion();
 await open();   // the phone's own 10-minute copy is now old
 check('opened with an old copy: gets the new one', await ev('Date.parse(document.lastModified)'), changed);
 
-newVersion(); await ev(`document.getElementById('vid2-play').click()`);
-check('video open: left alone', await comeBack(), [0, 0]);
+await cmd('Runtime.evaluate', { expression: `document.getElementById('vid2-play').click()`, userGesture: true });   // a real tap: sound may play
+await b.waitFor(`(()=>{const v=document.querySelector('#vid2 video');return v&&!v.paused&&v.currentTime>0})()`, 'movie playing'); newVersion();
+check('movie playing: left alone, even after a long time', await comeBack(30), [0, 0]);
+await ev(`document.querySelector('#vid2 video').pause()`);
+check('movie paused, back soon: keeps its place', await comeBack(2), [0, 0]);
+check('movie paused, back after 15 minutes: gets the new version', (await comeBack(15))[0], 1);
+
+await open(); await ev(`[...document.querySelectorAll('.th-header a, .th-header button')].find(x=>/Try the live demo/.test(x.textContent)).click()`); await sleep(900); newVersion();
+check('"Try the live demo" tapped, nothing typed: gets the new version', (await comeBack())[0], 1);
 await open(); newVersion();
 await ev(`(()=>{const f=document.querySelector('#dr-form input:not([type=checkbox]):not([type=hidden])');f.value='A';})()`);
-check('form started: left alone', await comeBack(), [0, 0]);
+check('something typed in the form: left alone, even after a long time', await comeBack(30), [0, 0]);
 await open(); newVersion(); await ev(`document.getElementById('dr-done').hidden=false`);
-check('thank-you message showing: left alone', await comeBack(), [0, 0]);
+check('thank-you message, back soon: left alone', await comeBack(2), [0, 0]);
+check('thank-you message, back after 15 minutes: gets the new version', (await comeBack(15))[0], 1);
 
 await open(); newVersion(); down = true;
 check('no connection: keeps the page', [await comeBack(), await ev(`!!document.getElementById('vid2')`)], [[0, 0], true]);
 down = false;
 
 await cmd('Network.clearBrowserCache'); await open(); stale = changed; newVersion();
-check('server still handing out the old page: one reload, not a loop', [(await comeBack())[0], (await comeBack())[0]], [1, 0]);
-stale = 0;
+check('server still handing out the old page: no pointless reload', (await comeBack())[0], 0);
+stale = 0; { const p = pages; await sleep(1500);
+check('and gets the new one by itself a minute later', [pages - p, await ev('Date.parse(document.lastModified)')], [1, changed]); }
 
 await cmd('Page.removeScriptToEvaluateOnNewDocument', { identifier });
 for (const w of [390, 1280]) {

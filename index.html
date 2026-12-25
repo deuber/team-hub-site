@@ -881,30 +881,46 @@ Ski Team Hub</a>
 
   /* ---------- opened from a home-screen icon: get the latest version ----------
      There's no reload button there, and the phone brings back the page as it was left. So on opening and on
-     coming back, ask the server when the page last changed, and reload if it's newer than this copy. Never
-     while a video is open or the request form is in use, and only once per version. */
+     coming back, ask the server when the page last changed. If that's newer than this copy, fetch the new page
+     and reload once it has really arrived; if the server still hands out the old one, try again in a minute.
+     Never while a video plays or something is typed in the request form. After a short time away (under
+     10 minutes), a paused video and the form's thank-you message are left alone too. */
   if (navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
+    var MINUTE = 60000, leftAt = 0, longAway = false, checking = false, retry = null;
     var inUse = function () {
       var form = document.getElementById('dr-form'), done = document.getElementById('dr-done');
-      return Array.prototype.some.call(document.querySelectorAll('.vid video'), function (v) { return !v.ended; }) ||
-        (done && !done.hidden) ||
-        (form && (form.contains(document.activeElement) || Array.prototype.some.call(form.elements, function (f) {
-          return f.type === 'checkbox' || f.type === 'radio' ? f.checked !== f.defaultChecked : 'defaultValue' in f && f.value !== f.defaultValue;
-        })));
+      var videos = Array.prototype.slice.call(document.querySelectorAll('.vid video'));
+      if (videos.some(function (v) { return !v.paused && !v.ended; })) return true;
+      if (form && Array.prototype.some.call(form.elements, function (f) {
+        return 'defaultValue' in f && !/^(checkbox|radio|hidden)$/.test(f.type) && f.value !== f.defaultValue;
+      })) return done ? done.hidden || !longAway : true;   // once sent, what was typed no longer matters
+      return !longAway && (videos.some(function (v) { return !v.ended; }) || !!(done && !done.hidden));
     };
-    var checking = false;
+    var newer = function (r) {
+      var changed = r.ok && r.headers.get('Last-Modified');
+      return changed && Date.parse(changed) > Date.parse(document.lastModified) ? changed : null;
+    };
     var getLatest = function () {
       if (checking || document.visibilityState !== 'visible' || inUse()) return;
-      checking = true;
+      checking = true; clearTimeout(retry);
       fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-        var latest = r.ok && r.headers.get('Last-Modified');
-        if (!latest || !(Date.parse(latest) > Date.parse(document.lastModified)) || inUse()) return;
-        if (sessionStorage.getItem('reloadedFor') === latest) return;
-        sessionStorage.setItem('reloadedFor', latest);
-        location.reload();
+        if (!newer(r)) return;
+        return fetch(location.pathname, { cache: 'reload' }).then(function (page) {   // also replaces the phone's own copy
+          return page.text().then(function () {
+            var version = newer(page), last = (sessionStorage.getItem('reloadedFor') || '').split('|');
+            if (inUse()) return;
+            if (!version || (last[0] === version && Date.now() - last[1] < MINUTE)) { retry = setTimeout(getLatest, MINUTE); return; }
+            sessionStorage.setItem('reloadedFor', version + '|' + Date.now());
+            location.reload();
+          });
+        });
       }).catch(function () {}).then(function () { checking = false; });   // offline: keep showing this copy
     };
-    document.addEventListener('visibilitychange', getLatest);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible') { leftAt = Date.now(); return; }
+      longAway = leftAt > 0 && Date.now() - leftAt >= 10 * MINUTE;
+      getLatest();
+    });
     window.addEventListener('pageshow', getLatest);   // also runs on first opening
   }
 
