@@ -20,7 +20,7 @@ The run takes about a minute. The form suite waits for what the page does (focus
 | `interest.mjs` | Every button that leads to the form scrolls there and ticks the right interest. None opens the Google Form directly. |
 | `fold.mjs` | Header fits on one line and both hero buttons show without scrolling, from 320×568 up to 1280×800. It reports the room left on the two tightest screens. |
 | `video.mjs` | Demo video: the local thumbnail, alt text, 16:9 and rounded corners, the credit and the note under it, no links; the video file is on this site and loads only after play, when a `<video>` player with controls takes the picture's place; nothing from YouTube. The second video (moving up) under it works the same way, and playing one doesn't load the other. At 390px and 1280px. |
-| `refresh.mjs` | Opened from a home-screen icon: the page reloads itself when the site has a newer version, once per version, and never while a video is open or the request form is in use; an ordinary browser tab never does. Also that `#moving-up` lands with its heading below the sticky header. Uses its own small local server. |
+| `refresh.mjs` | Opened from a home-screen icon: the page reloads itself when the site has a newer version, never while a video plays or something is typed in the request form, and not right after pausing a video or sending the form; it tries again if the server still hands out the old page; an ordinary browser tab never does. Also that `#moving-up` lands with its heading below the sticky header. Uses its own small local server. |
 
 `form.mjs` intercepts every request to docs.google.com and answers it inside the browser, so the tests never submit anything to the real form.
 
