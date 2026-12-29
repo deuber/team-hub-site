@@ -72,8 +72,10 @@ stale = 0;
 await cmd('Page.removeScriptToEvaluateOnNewDocument', { identifier });
 for (const w of [390, 1280]) {
   await cmd('Emulation.setDeviceMetricsOverride', { width: w, height: 844, deviceScaleFactor: 1, mobile: w < 900 });
-  await open(HOME + '#moving-up'); await ev('document.fonts.ready.then(() => true)'); await sleep(1200);
-  check(`${w} #moving-up: heading below the header, movie on screen`, await ev(`(()=>{const t=id=>document.getElementById(id).getBoundingClientRect(),h=document.querySelector('.th-header').getBoundingClientRect().bottom;return [t('moving-up').top>=h, t('moving-up').top<h+60, t('vid2').bottom<=innerHeight]})()`), [true, true, true]);
+  for (const [id, vid] of [['moving-up', 'vid2'], ['headcount-video', 'vid3']]) {
+    await open(HOME + '#' + id); await ev('document.fonts.ready.then(() => true)'); await sleep(1200);
+    check(`${w} #${id}: heading below the header, movie on screen`, await ev(`(()=>{const t=id=>document.getElementById(id).getBoundingClientRect(),h=document.querySelector('.th-header').getBoundingClientRect().bottom;return [t('${id}').top>=h, t('${id}').top<h+60, t('${vid}').bottom<=innerHeight]})()`), [true, true, true]);
+  }
 }
 check('no page errors', b.errors, []);
 b.close(); server.closeAllConnections(); server.close(); finish();
